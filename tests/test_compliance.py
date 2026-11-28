@@ -438,7 +438,7 @@ def test_production_cross_attention_causal_and_edge_cases():
 def test_composite_multitask_loss_eq8():
     """
     Verify NVCDelayFormer.compute_composite_loss strictly adheres to Eq. (8):
-    L_total = L_joint + 0.2*(L_deep + L_shallow) + 1.0*L_recon + 0.08*||w_1 - w_0||^2
+    L_total = L_joint + 0.2*(L_deep + L_shallow) + 0.1*L_recon + 0.08*||w_1 - w_0||^2
     """
     from src.models.nvc_net import NVCDelayFormer
     torch.manual_seed(42)
@@ -456,7 +456,7 @@ def test_composite_multitask_loss_eq8():
         joint_logits, deep_logits, shallow_logits, targets,
         recon_pred=recon_pred, recon_target=recon_target,
         shallow_weight=shallow_weight,
-        aux_weight=0.2, recon_weight=1.0, margin_weight=0.08
+        aux_weight=0.2, recon_weight=0.1, margin_weight=0.08
     )
     
     expected_cls = F.cross_entropy(joint_logits, targets) + 0.2 * (
@@ -464,7 +464,7 @@ def test_composite_multitask_loss_eq8():
     )
     expected_recon = F.mse_loss(recon_pred, recon_target)
     expected_margin = torch.sum((shallow_weight[1] - shallow_weight[0]) ** 2)
-    expected_total = expected_cls + 1.0 * expected_recon + 0.08 * expected_margin
+    expected_total = expected_cls + 0.1 * expected_recon + 0.08 * expected_margin
     
     assert torch.isclose(loss_total, expected_total, atol=1e-5)
     assert torch.isclose(details["loss_joint"], F.cross_entropy(joint_logits, targets))

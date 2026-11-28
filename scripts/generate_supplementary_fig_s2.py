@@ -41,7 +41,7 @@ def main():
     plt.subplots_adjust(left=0.17, right=0.96, top=0.88, bottom=0.22)
 
     # Shaded adaptation window (Trials 1-8)
-    ax.axvspan(1, 8, color='#F0F4F8', zorder=1, label=r'Bedside adaptation ($k \leq 8$)')
+    ax.axvspan(1, 8, color='#F0F4F8', zorder=1, label=r'Early adaptation ($k \leq 8$)')
     ax.axvline(8.0, color='#2A9D8F', ls=':', lw=0.9, zorder=2)
 
     ax.plot(k_trials, err_shrinkage, color=COLOR_SHRINKAGE, lw=1.8, zorder=3,
@@ -53,11 +53,12 @@ def main():
     ax.scatter([8], [err_shrinkage[7]], color=COLOR_SHRINKAGE, s=26, zorder=4)
     ax.scatter([8], [err_naive[7]], color=COLOR_NAIVE, s=26, zorder=4)
 
+    err_un8 = float(real_diag.get("crea_error_unscaled", [err_shrinkage[7]])[7])
     ax.plot([8, 14], [err_shrinkage[7], 44], color=COLOR_SHRINKAGE, lw=0.7)
-    ax.text(15, 44, 'Trial 8: 29.38%\n(unscaled: 36.47%)', va='center',
+    ax.text(15, 44, f"Trial 8: {err_shrinkage[7]:.2f}%\n(unscaled: {err_un8:.2f}%)", va='center',
             fontsize=8.0, fontweight='bold', color=COLOR_SHRINKAGE)
 
-    ax.set_xlabel('Online Test Trial $k$', fontsize=8.0, labelpad=3)
+    ax.set_xlabel('Sequential Test Trial $k$', fontsize=8.0, labelpad=3)
     ax.set_ylabel('Relative Covariance Error (%)', fontsize=8.0, labelpad=3)
     ax.set_xlim(1, 60)
     ax.set_ylim(0, 95)

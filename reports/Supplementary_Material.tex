@@ -57,7 +57,7 @@ This supplementary document provides extended experimental analyses, physiologic
 \label{sec:supp_dynamics}
 
 \subsection{Contrast Between Cognitive and Sensorimotor Paradigms}
-Cross-paradigm evaluation (Section~V-F of the main manuscript) demonstrates that neurovascular coupling exhibits distinct dynamics across cognitive and sensorimotor paradigms. Cognitive processing (mental arithmetic: 79.37\%; working memory: 73.24\%) is supported by sustained hemodynamic responses, where structured delay priors improve alignment. In contrast, sensorimotor tasks (motor imagery: 66.32\%) depend primarily on transient electrophysiological desynchronization ($\mu/\beta$ ERD). To examine delay sensitivity across paradigms, we performed two targeted analyses on the 29-participant motor imagery dataset from Shin et al.\ (2017):
+Cross-paradigm evaluation (Section~V-F of the main manuscript) demonstrates that neurovascular delay priors exert paradigm-dependent effects across cognitive and sensorimotor tasks. Cognitive processing (mental arithmetic: 77.39\% 3-seed grand mean, 76.84\% Seed~42; 28-channel scalp-EEG working memory: 71.74\%) involves sustained hemodynamic responses, where structured delay priors regularize cross-subject attention. In contrast, sensorimotor tasks (motor imagery: 69.02\%) rely primarily on transient electrophysiological desynchronization ($\mu/\beta$ ERD). To examine delay sensitivity across paradigms under the unified 20-epoch protocol, we performed two targeted analyses on the 29-participant motor imagery dataset from Shin et al.\ (2017):
 \begin{enumerate}
     \item \textbf{Fixed-Weight Candidate Delay Sweep ($\tau \in [0.0, 8.0]$\,s):} Evaluating the sensitivity of the trained cross-modal attention network to varying candidate delay parameters without retraining.
     \item \textbf{$2 \times 2$ Factorial Prior Retraining Ablation:} Full model retraining across 29 LOSO folds under four permutations of the Gaussian delay prior $\mathbf{P}$ and the discrete causal mask $\mathbf{M}$ ($P_{\mathrm{on}}, M_{\mathrm{on}}$; $P_{\mathrm{on}}, M_{\mathrm{off}}$; $P_{\mathrm{off}}, M_{\mathrm{on}}$; $P_{\mathrm{off}}, M_{\mathrm{off}}$).
@@ -66,16 +66,16 @@ Cross-paradigm evaluation (Section~V-F of the main manuscript) demonstrates that
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/supplementary_fig_s1_delay_curves.pdf}
-\caption{Comparative neurovascular delay sensitivity and prior ablation contrast between cognitive (Mental Arithmetic, MA) and sensorimotor (Motor Imagery, MI) paradigms across 29 participants under participant-isolated LOSO cross-validation. (a) Candidate delay sensitivity scan across $\tau \in [0.0, 8.0]$\,s without retraining. Error bars denote standard error of the mean (SE across $N=29$ folds). For MA, accuracy rises monotonically from 75.34\% at $\tau=0.0$\,s to plateau across the physiological hemodynamic response window ($\tau \in [3.5, 6.5]$\,s) and reaches 80.46\% at $\tau=8.0$\,s (+5.12\,pp, $p < 0.001$), reflecting the sustained 10.0\,s task block duration. For MI, the performance curve exhibits delay-invariant behavior within observed experimental variation (ranging between 68.91\% and 69.60\%, $\Delta \le 0.69$\,pp, $p = \text{n.s.}$). (b) Points and error bars show means and SEM across 29 folds; the dashed baseline marks 50\% chance accuracy. Retrained $2 \times 2$ factorial decomposition of delay prior $\mathbf{P}$ and causal mask $\mathbf{M}$. On MA, dropping both priors causes a $-4.94$\,pp performance reduction ($p = 6.05\times 10^{-5}$), consistent with the regularizing role of neurovascular constraints. On MI, removing both priors decreases accuracy by $0.92$\,pp ($p = 0.2128$, non-significant), indicating that unconstrained attention performs similarly when hemodynamic coupling is weakly localized.}
+\caption{Comparative neurovascular delay sensitivity and prior ablation contrast between cognitive (Mental Arithmetic, MA) and sensorimotor (Motor Imagery, MI) paradigms across 29 participants under the unified 20-epoch LOSO protocol. (a) Candidate delay sensitivity scan across $\tau \in [0.0, 8.0]$\,s without retraining (error bars: SE across $N=29$ folds). For MA, accuracy increases gently from 76.21\% at $\tau=0.0$\,s to plateau at 77.13\% across 6.0--7.0\,s and 77.01\% at $\tau=8.0$\,s ($+0.80$\,pp vs.\ 0\,s, $p = 0.048$; $p = 0.405$ vs.\ 5.0\,s) during the sustained 10.0\,s task block. For MI, inference delay shifts induce a monotonic $+2.19$\,pp drift toward late-window tokens (67.64\% to 69.83\%, $p = 0.003$). (b) Retrained $2 \times 2$ factorial decomposition (means and SEM across 29 folds; dashed line marks 50\% chance). On MA, dropping both priors reduces accuracy by $1.72$\,pp ($76.84\% \to 75.11\%$, $p = 0.0440$). On MI, removing both priors changes accuracy by $-0.40$\,pp ($69.02\% \to 68.62\%$, $p = 0.7245$, non-significant). Structured delay priors thus benefit sustained cognitive paradigms more than motor imagery.}
 \label{fig:supp_s1}
 \end{figure*}
 
 \subsection{Empirical Findings and Biophysical Mechanism}
-As shown in Supplementary Fig.~\ref{fig:supp_s1}(a), mental arithmetic exhibits delay sensitivity: accuracy increases monotonically from 75.34\% at $\tau = 0.0$\,s to plateau across the physiological window ($\tau \in [3.5, 6.5]$\,s), reaching 80.46\% at $\tau = 8.0$\,s ($\Delta = +5.12$\,pp, $p < 0.001$). In contrast, motor imagery yields a flat trajectory: grand mean accuracy fluctuates between 68.91\% ($\tau = 1.0$\,s) and 69.60\% ($\tau = 8.0$\,s), an amplitude range of 0.69\,pp, with overlapping standard error intervals across all candidate latencies.
+As shown in Supplementary Fig.~\ref{fig:supp_s1}(a), mental arithmetic accuracy rises from 76.21\% at $\tau = 0.0$\,s through the 3.5--6.5\,s prior range (76.84\% at 5.0\,s) to a plateau of 77.13\% at $\tau = 6.0\text{--}7.0$\,s and 77.01\% at $\tau = 8.0$\,s ($\Delta = +0.80$\,pp vs.\ 0\,s, $p = 0.0481$; $p = 0.4054$ vs.\ 5.0\,s). Two complementary factors account for optimal performance at $\tau \ge 6.0$\,s: (i) convolving a sustained 10.0\,s mental-arithmetic boxcar stimulus with the canonical double-gamma impulse HRF produces an extended $[\mathrm{HbO}]$ plateau across 6--12\,s; and (ii) during fixed-weight inference scanning without retraining under the directional token mask ($\delta_{ij} \ge 0$) and bounded window ($t_i^n \le 12.0$\,s), increasing $\tau$ toward 8.0\,s concentrates attention onto early-trial EEG tokens paired with late-trial optical plateau tokens. On motor imagery, inference-time delay scanning likewise shifts accuracy from 67.64\% ($\tau = 0.0$\,s) to 69.83\% ($\tau = 8.0$\,s, $p = 0.0030$); this drift stems from late-window temporal weighting, not hemodynamic tuning.
 
-The retrained factorial decomposition in Supplementary Fig.~\ref{fig:supp_s1}(b) indicates a paradigm-dependent disparity. For mental arithmetic, omitting both priors ($P_{\mathrm{off}}, M_{\mathrm{off}}$) reduces accuracy by 4.94\,pp ($79.37\% \to 74.43\%$, $p = 6.05 \times 10^{-5}$), with the Gaussian prior accounting for an average marginal contribution of +4.31\,pp. In contrast, for motor imagery, retraining with both priors disabled yields 68.28\% $\pm$ 13.72\% vs.\ 69.20\% $\pm$ 14.40\% for the full model ($\Delta = -0.92$\,pp, Wilcoxon $W = 106.5$, $p = 0.2128$, non-significant). Omitting causal masking alone ($P_{\mathrm{on}}, M_{\mathrm{off}}$: 68.10\%, $p = 0.0978$) or the delay prior alone ($P_{\mathrm{off}}, M_{\mathrm{on}}$: 68.68\%, $p = 0.1766$) likewise shows no statistically significant divergence.
+Accordingly, the retrained $2 \times 2$ factorial decomposition in Supplementary Fig.~\ref{fig:supp_s1}(b) distinguishes genuine training-time prior benefit from inference-time window weighting. For mental arithmetic, omitting both priors ($P_{\mathrm{off}}, M_{\mathrm{off}}$) significantly reduces accuracy by 1.72\,pp ($76.84\% \to 75.11\%$, $p = 0.0440$), with the Gaussian prior $\mathbf{P}$ accounting for $+1.15$\,pp average marginal gain and $\mathbf{M}$ for $+0.57$\,pp. In contrast, for motor imagery, retraining with both priors disabled yields 68.62\% $\pm$ 11.34\% vs.\ 69.02\% $\pm$ 11.10\% for the full model ($\Delta = -0.40$\,pp, $p = 0.7245$, non-significant). Omitting causal masking alone ($P_{\mathrm{on}}, M_{\mathrm{off}}$: 68.33\%, $p = 0.7750$) or the delay prior alone ($P_{\mathrm{off}}, M_{\mathrm{on}}$: 67.13\%, $p = 0.0507$) likewise yields non-significant differences.
 
-Biophysically, this contrast aligns with established physiological distinctions in functional vascular dynamics reported in the neuroimaging literature:
+This contrast matches known vascular differences between prefrontal cognitive tasks and motor imagery:
 \begin{enumerate}
     \item \textbf{Prefrontal Cognitive Workload (MA):} Sustained 10-second mental arithmetic imposes metabolic demand on the prefrontal cortex, recruiting arteriolar dilation and localized capillary hyperoxygenation \cite{buxton1998dynamics, scholkmann2014review}. This produces frontal $[\mathrm{HbO}]$ elevations (typically in the $0.2\text{--}0.6\,\mu\mathrm{M}$ range in continuous-wave fNIRS recordings \cite{shin2017open}) that evolve over 4--7\,s and persist throughout task engagement. In this regime, incorporating the physiological delay prior guides cross-modal attention to align frontal theta oscillations ($\theta$ ERS, 4--8\,Hz) with the delayed vascular response, preventing acausal fitting on unseen participants.
     \item \textbf{Sensorimotor Lateralization (MI):} Kinesthetic motor imagery elicits immediate contralateral sensorimotor rhythm desynchronization ($\mu$ and $\beta$ ERD, 8--30\,Hz) over primary motor cortex (C3/C4). However, imaginary finger tapping without physical contraction produces lower and more diffuse hemodynamic changes (typically $0.05\text{--}0.15\,\mu\mathrm{M}$ \cite{shin2017open, pinti2020present}). Because the optical signal-to-noise ratio is lower and classification is dominated by rapid spectral changes, hemodynamic delay constraints exert less regularizing effect, resulting in comparable performance across constrained and unconstrained attention variants.
@@ -84,7 +84,7 @@ Biophysically, this contrast aligns with established physiological distinctions 
 \section{Subject-by-Subject Factorial Prior Breakdown}
 \label{sec:supp_breakdown}
 
-Supplementary Table~\ref{tab:supp_s1} lists participant-specific test accuracies across 29 leave-one-subject-out folds for motor imagery under all four factorial retraining conditions. This 29-fold experiment was performed to isolate the individual contributions of the delay prior and causal mask (yielding 69.20\% $\pm$ 14.40\% for the full model), complementing the initial benchmark reported in Table~V of the main manuscript (66.32\% $\pm$ 12.18\%). Disabling both temporal priors reduced motor imagery accuracy by 0.92\,pp ($p = 0.2128$), contrasting with the 4.94\,pp reduction observed in mental arithmetic.
+Supplementary Table~\ref{tab:supp_s1} lists participant-specific test accuracies across 29 leave-one-subject-out folds for motor imagery under all four factorial retraining conditions using the unified 20-epoch final implementation, yielding 69.02\% $\pm$ 11.10\% accuracy (Macro F1: 68.18\%) for the full model, matching Table~VI(b) of the main manuscript identically. Disabling both temporal priors altered motor imagery accuracy by only $-0.40$\,pp ($p = 0.7245$, non-significant), contrasting with the significant 1.72\,pp reduction observed in mental arithmetic ($p = 0.0440$).
 
 \begin{table}[!htbp]
 \centering
@@ -96,48 +96,48 @@ Supplementary Table~\ref{tab:supp_s1} lists participant-specific test accuracies
 Participant & Full Model & Mask Only & Delay Only & Both Off & $\Delta$ vs.\ Full \\
 Fold & ($P_{\mathrm{on}}, M_{\mathrm{on}}$) & ($P_{\mathrm{off}}, M_{\mathrm{on}}$) & ($P_{\mathrm{on}}, M_{\mathrm{off}}$) & ($P_{\mathrm{off}}, M_{\mathrm{off}}$) & (Both Off $-$ Full) \\
 \midrule
-Sub-01 & 80.00 & 80.00 & 81.67 & 80.00 & $+0.00$ \\
-Sub-02 & 68.33 & 63.33 & 65.00 & 60.00 & $-8.33$ \\
-Sub-03 & 73.33 & 75.00 & 73.33 & 71.67 & $-1.67$ \\
-Sub-04 & 56.67 & 55.00 & 60.00 & 58.33 & $+1.67$ \\
-Sub-05 & 56.67 & 55.00 & 56.67 & 56.67 & $+0.00$ \\
-Sub-06 & 68.33 & 65.00 & 68.33 & 66.67 & $-1.67$ \\
-Sub-07 & 55.00 & 55.00 & 53.33 & 51.67 & $-3.33$ \\
-Sub-08 & 70.00 & 90.00 & 73.33 & 76.67 & $+6.67$ \\
-Sub-09 & 81.67 & 83.33 & 81.67 & 78.33 & $-3.33$ \\
-Sub-10 & 45.00 & 51.67 & 46.67 & 53.33 & $+8.33$ \\
-Sub-11 & 76.67 & 71.67 & 73.33 & 76.67 & $+0.00$ \\
-Sub-12 & 51.67 & 45.00 & 45.00 & 50.00 & $-1.67$ \\
-Sub-13 & 65.00 & 66.67 & 63.33 & 58.33 & $-6.67$ \\
-Sub-14 & 63.33 & 65.00 & 65.00 & 66.67 & $+3.33$ \\
-Sub-15 & 66.67 & 61.67 & 65.00 & 61.67 & $-5.00$ \\
-Sub-16 & 90.00 & 88.33 & 85.00 & 86.67 & $-3.33$ \\
-Sub-17 & 86.67 & 88.33 & 83.33 & 85.00 & $-1.67$ \\
-Sub-18 & 53.33 & 51.67 & 53.33 & 51.67 & $-1.67$ \\
-Sub-19 & 98.33 & 91.67 & 91.67 & 90.00 & $-8.33$ \\
-Sub-20 & 63.33 & 60.00 & 63.33 & 60.00 & $-3.33$ \\
-Sub-21 & 71.67 & 71.67 & 70.00 & 76.67 & $+5.00$ \\
-Sub-22 & 61.67 & 58.33 & 61.67 & 58.33 & $-3.33$ \\
-Sub-23 & 68.33 & 68.33 & 68.33 & 70.00 & $+1.67$ \\
-Sub-24 & 50.00 & 50.00 & 48.33 & 50.00 & $+0.00$ \\
-Sub-25 & 90.00 & 93.33 & 93.33 & 91.67 & $+1.67$ \\
-Sub-26 & 98.33 & 96.67 & 98.33 & 98.33 & $+0.00$ \\
-Sub-27 & 80.00 & 73.33 & 71.67 & 73.33 & $-6.67$ \\
-Sub-28 & 53.33 & 53.33 & 51.67 & 55.00 & $+1.67$ \\
-Sub-29 & 63.33 & 63.33 & 63.33 & 66.67 & $+3.33$ \\
+Sub-01 & 80.00 & 80.00 & 76.67 & 80.00 & $+0.00$ \\
+Sub-02 & 71.67 & 66.67 & 73.33 & 75.00 & $+3.33$ \\
+Sub-03 & 78.33 & 78.33 & 80.00 & 80.00 & $+1.67$ \\
+Sub-04 & 65.00 & 63.33 & 65.00 & 58.33 & $-6.67$ \\
+Sub-05 & 53.33 & 55.00 & 51.67 & 56.67 & $+3.33$ \\
+Sub-06 & 71.67 & 70.00 & 73.33 & 71.67 & $+0.00$ \\
+Sub-07 & 46.67 & 46.67 & 46.67 & 43.33 & $-3.33$ \\
+Sub-08 & 70.00 & 75.00 & 70.00 & 71.67 & $+1.67$ \\
+Sub-09 & 86.67 & 80.00 & 73.33 & 75.00 & $-11.67$ \\
+Sub-10 & 51.67 & 51.67 & 55.00 & 51.67 & $+0.00$ \\
+Sub-11 & 76.67 & 68.33 & 75.00 & 73.33 & $-3.33$ \\
+Sub-12 & 60.00 & 50.00 & 53.33 & 55.00 & $-5.00$ \\
+Sub-13 & 66.67 & 68.33 & 66.67 & 75.00 & $+8.33$ \\
+Sub-14 & 73.33 & 73.33 & 71.67 & 70.00 & $-3.33$ \\
+Sub-15 & 66.67 & 66.67 & 71.67 & 66.67 & $+0.00$ \\
+Sub-16 & 80.00 & 76.67 & 80.00 & 81.67 & $+1.67$ \\
+Sub-17 & 83.33 & 85.00 & 83.33 & 86.67 & $+3.33$ \\
+Sub-18 & 58.33 & 61.67 & 61.67 & 61.67 & $+3.33$ \\
+Sub-19 & 80.00 & 80.00 & 73.33 & 85.00 & $+5.00$ \\
+Sub-20 & 61.67 & 60.00 & 61.67 & 61.67 & $+0.00$ \\
+Sub-21 & 61.67 & 65.00 & 61.67 & 70.00 & $+8.33$ \\
+Sub-22 & 56.67 & 56.67 & 56.67 & 55.00 & $-1.67$ \\
+Sub-23 & 81.67 & 73.33 & 85.00 & 73.33 & $-8.33$ \\
+Sub-24 & 56.67 & 50.00 & 60.00 & 56.67 & $+0.00$ \\
+Sub-25 & 70.00 & 68.33 & 68.33 & 71.67 & $+1.67$ \\
+Sub-26 & 88.33 & 78.33 & 90.00 & 81.67 & $-6.67$ \\
+Sub-27 & 78.33 & 78.33 & 78.33 & 80.00 & $+1.67$ \\
+Sub-28 & 60.00 & 50.00 & 50.00 & 51.67 & $-8.33$ \\
+Sub-29 & 66.67 & 70.00 & 68.33 & 70.00 & $+3.33$ \\
 \midrule
-\textbf{Mean} & \textbf{69.20} & \textbf{68.68} & \textbf{68.10} & \textbf{68.28} & \textbf{$-$0.92} \\
-\textbf{SD} & 14.40 & 14.85 & 14.03 & 13.72 & 4.10 \\
-\textbf{Macro F1} & 67.00 & 66.26 & 65.79 & 66.06 & $-$0.94 \\
-\textbf{Wilcoxon $p$} & -- & 0.1766 & 0.0978 & 0.2128 & -- \\
+\textbf{Mean} & \textbf{69.02} & \textbf{67.13} & \textbf{68.33} & \textbf{68.62} & \textbf{$-$0.40} \\
+\textbf{SD} & 11.10 & 10.92 & 11.06 & 11.34 & 4.83 \\
+\textbf{Macro F1} & 68.18 & 66.00 & 67.23 & 67.51 & $-$0.67 \\
+\textbf{Wilcoxon $p$} & -- & 0.0507 & 0.7750 & 0.7245 & -- \\
 \bottomrule
 \end{tabular}%
 }
 \par\smallskip
-{\scriptsize Evaluated on the 29-participant Motor Imagery benchmark from Shin et al.\ (2017) \cite{shin2017open} across 1,740 trials (60 trials per participant, 30 Left Hand vs.\ 30 Right Hand). All variants trained from scratch under identical hyperparameter schedules. Wilcoxon signed-rank $p$-values are computed against the Full Model ($N=29$ participants).}
+{\scriptsize Evaluated on the 29-participant Motor Imagery benchmark from Shin et al.\ (2017) \cite{shin2017open} across 1,740 trials (60 trials per participant, 30 Left Hand vs.\ 30 Right Hand). All variants trained from scratch under the unified 20-epoch schedule. Wilcoxon signed-rank $p$-values are computed on exact per-participant correct-trial counts against the Full Model ($N=29$ participants).}
 \end{table}
 
-Inter-subject variability (standard deviation $\sim 14.0$\,pp) exceeds the marginal differences observed across model configurations ($\le 1.1$\,pp). High responders (e.g., Sub-19 and Sub-26: $>90\%$) decode accurately across all conditions, whereas participants exhibiting BCI illiteracy (e.g., Sub-10: 45.00\%, Sub-24: 50.00\%, Sub-12: 51.67\%) perform near chance level.
+Inter-subject variability (standard deviation $\sim 11.1$\,pp) exceeds the marginal differences observed across model configurations ($\le 1.9$\,pp). High responders (e.g., Sub-26: 88.33\%, Sub-09: 86.67\%, Sub-17: 83.33\% under the Full Model) decode accurately across conditions, whereas participants with weak sensorimotor modulation (e.g., Sub-07: 46.67\%, Sub-10: 51.67\%, Sub-05: 53.33\%) perform near chance level.
 
 \section{Causal Recursive Euclidean Alignment (CrEA)}
 \label{sec:supp_crea}
@@ -149,12 +149,12 @@ Standard Euclidean Alignment (EA) requires computing the arithmetic Euclidean sa
 \end{equation}
 where $\mathbf{C}_k = \frac{1}{T_e - 1} \mathbf{X}_k \mathbf{X}_k^\top + \epsilon \mathbf{I} \in \mathbb{R}^{C \times C}$ is the regularized sample spatial covariance of trial $k$ (with $\epsilon = 10^{-5}$), and $\mathbf{X}_k \in \mathbb{R}^{C \times T_e}$ is the temporal mean-centered EEG trial matrix ($\sum_{t=1}^{T_e} X_{k,c,t} = 0$ for each channel $c$). Although effective for offline validation, \eqref{eq:batch_ea} relies on session-level batching, which prevents causal real-time processing.
 
-To avoid session lookahead, Causal Recursive Euclidean Alignment (CrEA) tracks spatial covariance online via recursive empirical Bayes shrinkage:
+To avoid target-session lookahead during alignment, Causal Recursive Euclidean Alignment (CrEA) updates spatial covariance sequentially via recursive empirical Bayes shrinkage in an offline simulation on pre-epoched recordings (where bandpass filtering and optical $I_0$ normalization remain offline, while covariance alignment strictly accesses only trials $1, \dots, k$):
 \begin{equation}
-\mathbf{R}_k = \frac{\kappa_0 \mathbf{R}_{\mathrm{src}} + \sum_{m=1}^k \mathbf{C}_m}{\kappa_0 + k}, \quad k = 1, 2, \dots, K,
+\mathbf{R}_k = \frac{\kappa_0 \mathbf{R}_0 + \sum_{m=1}^k \mathbf{C}_m}{\kappa_0 + k}, \quad k = 1, 2, \dots, K,
 \label{eq:supp_crea}
 \end{equation}
-where $\mathbf{R}_{\mathrm{src}} = \frac{1}{N_{\mathrm{tr}}} \sum_{s \in \mathcal{S}_{\mathrm{tr}}} \overline{\mathbf{R}}_s$ is the reference covariance estimated offline exclusively from the $N_{\mathrm{tr}} = 23$ training participants, and $\kappa_0 = 5.0$ represents the pseudo-observation strength of the source prior. In the diagnostic convergence protocol (Supplementary Fig.~\ref{fig:supp_crea_curve}), $\mathbf{R}_{\mathrm{src}}$ is scaled to match the trace of the target participant's first trial via $\widetilde{\mathbf{R}}_{\mathrm{src}} = \mathbf{R}_{\mathrm{src}} \cdot \frac{\operatorname{tr}(\mathbf{C}_1)}{\operatorname{tr}(\mathbf{R}_{\mathrm{src}})}$ to harmonize the power scale. The comparison identity baseline is similarly trace-matched via $\widetilde{\mathbf{R}}_0^{\mathrm{identity}} = \frac{\operatorname{tr}(\mathbf{C}_1)}{C} \mathbf{I}$. In the streaming classification pipeline (71.21\% accuracy across 29 folds), unscaled $\mathbf{R}_{\mathrm{src}}$ is used directly (under which the 8th-trial relative covariance error reaches 36.47\%).
+\noindent where $\mathbf{R}_{\mathrm{src}} = \frac{1}{N_{\mathrm{tr}}} \sum_{s \in \mathcal{S}_{\mathrm{tr}}} \overline{\mathbf{R}}_s$ is the reference covariance estimated offline exclusively from the $N_{\mathrm{tr}} = 23$ training participants, and $\kappa_0 = 5.0$ represents the pseudo-observation strength of the source prior. Under trace-matched initialization (Supplementary Fig.~\ref{fig:supp_crea_curve}), upon observing the target participant's first trial covariance $\mathbf{C}_1$, we compute the scalar ratio $\gamma = \operatorname{tr}(\mathbf{C}_1)/\operatorname{tr}(\mathbf{R}_{\mathrm{src}})$ and set $\mathbf{R}_0 = \widetilde{\mathbf{R}}_{\mathrm{src}} = \gamma \mathbf{R}_{\mathrm{src}}$ for all steps $k \ge 1$ (no future trials $m > k$ are accessed). The comparison cold-start identity baseline is similarly trace-matched via $\mathbf{R}_0 = \widetilde{\mathbf{R}}_0^{\mathrm{identity}} = \frac{\operatorname{tr}(\mathbf{C}_1)}{C} \mathbf{I}$. Evaluated across all 29 LOSO folds on the exact same Seed-42 fold checkpoints from Tables~I--IV of the main manuscript (matched offline batch EA reference: 76.84\% $\pm$ 9.54\%), trace-matched CrEA achieved 72.93\% $\pm$ 11.91\% accuracy (94.9\% retention, $p = 0.0330$; trial-1 error 45.20\%, trial-8 error 29.40\%, trial-60 error 3.61\%), unscaled CrEA ($\mathbf{R}_0 = \mathbf{R}_{\mathrm{src}}$) achieved 73.33\% $\pm$ 10.76\% (95.4\% retention, $p = 0.0270$; trial-8 error 34.34\%, trial-60 error 6.73\%), whereas trace-matched identity initialization dropped to 54.60\% $\pm$ 7.26\% (trial-8 error 47.95\%, $p = 3.73\times 10^{-8}$) and unaligned raw EEG dropped to 51.78\% $\pm$ 5.51\% ($p = 3.73\times 10^{-9}$).
 
 The online whitening matrix is obtained via eigendecomposition $\mathbf{R}_k = \mathbf{V}_k \boldsymbol{\Lambda}_k \mathbf{V}_k^\top$:
 \begin{equation}
@@ -166,11 +166,11 @@ The aligned EEG trial is transformed causally as $\widetilde{\mathbf{X}}_k = \ma
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{figures/supplementary_fig_s2_crea_convergence.pdf}
-\caption{Online Causal Recursive Euclidean Alignment (CrEA) covariance whitening convergence dynamics across 60 continuous trials ($k=1,\dots,60$) averaged across all 29 held-out participants under the diagnostic protocol. The trace-matched empirical Bayes shrinkage prior ($\kappa_0=5.0$, blue solid curve) stabilizes within $k \le 8$ calibration trials ($\|\mathbf{R}_k - \overline{\mathbf{R}}_{\mathrm{test}}\|_F / \|\overline{\mathbf{R}}_{\mathrm{test}}\|_F \le 29.38\%$, reaching 3.60\% asymptotically at trial 60; 36.47\% at trial 8 under the unscaled source prior). This outperforms trace-matched cold-start identity initialization ($\widetilde{\mathbf{R}}_0 = \frac{\operatorname{tr}(\mathbf{C}_1)}{C}\mathbf{I}$, orange dashed line: 47.95\% error at trial 8).}
+\caption{Offline simulation of sequential Causal Recursive Euclidean Alignment (CrEA) covariance convergence across 60 trials ($k=1,\dots,60$) averaged across all 29 held-out participants. The trace-matched empirical Bayes shrinkage prior ($\kappa_0=5.0$, blue solid curve) lowers relative covariance error $\|\mathbf{R}_k - \overline{\mathbf{R}}_{\mathrm{test}}\|_F / \|\overline{\mathbf{R}}_{\mathrm{test}}\|_F$ to 29.40\% by trial 8 (3.61\% at trial 60; 34.34\% at trial 8 under the unscaled source prior), outperforming trace-matched cold-start identity initialization ($\widetilde{\mathbf{R}}_0 = \frac{\operatorname{tr}(\mathbf{C}_1)}{C}\mathbf{I}$, orange dashed line: 47.95\% error at trial 8).}
 \label{fig:supp_crea_curve}
 \end{figure}
 
-As shown in Supplementary Fig.~\ref{fig:supp_crea_curve}, initializing with trace-matched $\widetilde{\mathbf{R}}_{\mathrm{src}}$ under $\kappa_0 = 5.0$ reduces relative covariance error to 29.38\% by trial 8 (reaching 3.60\% asymptotically), supporting online covariance adaptation without target-subject calibration data.
+As shown in Supplementary Fig.~\ref{fig:supp_crea_curve}, initializing with trace-matched $\widetilde{\mathbf{R}}_{\mathrm{src}}$ under $\kappa_0 = 5.0$ reduces relative covariance error to 29.40\% by trial 8 (3.61\% at trial 60) without accessing future target trials.
 
 \section{Computational Reproducibility Specifications}
 \label{sec:supp_repro}
@@ -188,20 +188,20 @@ Specification & Value / Description \\
 \midrule
 EEG Sampling Rate ($f_e \to f_e^{\mathrm{eff}}$) & $100\,\mathrm{Hz} \to 25\,\mathrm{Hz}$ (4$\times$ temporal average pooling) \\
 fNIRS Sampling Rate ($f_n$) & $10.33\,\mathrm{Hz}$ (124 samples over 12.0\,s window) \\
-Temporal Receptive Field ($T_{\mathrm{win}}$) & EEG: $10.0\,\mathrm{s}$ (1000 samples); fNIRS: $12.0\,\mathrm{s}$ (124 samples) \\
+Epoch Observation Window ($T_{\mathrm{win}}$) & EEG: $10.0\,\mathrm{s}$ (1000 samples); fNIRS: $12.0\,\mathrm{s}$ (124 samples) \\
 Attention Embedding Dimension ($D$) & 64 ($d_h = 16$ across 4 heads) \\
 Delay Prior Centers ($\tau_h$) & $\{3.5, 4.5, 5.5, 6.5\}\,\mathrm{s}$ \\
 Delay Prior Dispersion ($\sigma_h$) & $1.5\,\mathrm{s}$ (fixed physiological prior) \\
 Asymmetric Post-Peak Decay Factor & $0.3\,\mathrm{s}^{-1}$ for $\delta_{ij} > \tau_h$ \\
 Causal Mask Condition & $M_{ij} = -\infty$ for $\delta_{ij} < 0\,\mathrm{s}$ ($t_{\mathrm{nirs}} < t_{\mathrm{eeg}}$) \\
 Direct Stream Feature Dimension & 234 ($\theta, \alpha, \beta$ power + delayed HbO/HbR + slope) \\
-Optimizer / Learning Rate & AdamW / $\eta = 3\times 10^{-3}$, weight decay 0.05 \\
-Warmup / Scheduler & 2-epoch linear warmup + cosine annealing \\
-Batch Size / Training Epochs & Primary MA: 256 / 12 epochs; MI Benchmark \& Ablation: 128 / 15 epochs \\
-Auxiliary Loss Weights & $\lambda_{\mathrm{deep}}=0.2, \lambda_{\mathrm{shallow}}=0.2, \lambda_{\mathrm{recon}}=1.0, \lambda_{\mathrm{margin}}=0.08$ \\
+Optimizer / Learning Rate & AdamW ($\mathrm{lr} = 1.5\times 10^{-3}$, weight decay $0.01$, unified across all tasks) \\
+Warmup / Scheduler & 2-epoch linear warmup + cosine annealing, gradient clip 1.0 \\
+Batch Size / Training Epochs & Batch size 64 / 20 epochs (unified across all tables and cohorts) \\
+Auxiliary Loss Weights & $\lambda_{\mathrm{deep}}=0.2, \lambda_{\mathrm{shallow}}=0.2, \lambda_{\mathrm{recon}}=0.1, \lambda_{\mathrm{margin}}=0.08$ \\
 Trainable Parameters & 63,932 parameters \\
 Multiply--Accumulate Operations & 24.79 Million MACs (batch size 1) \\
-Median GPU Latency & 2.22\,ms (RTX 4060 Laptop GPU, P99: 4.48\,ms) \\
+Median Forward Latency & 5.00\,ms GPU (P99: 10.53\,ms); 5.41\,ms CPU (RTX 4060 Laptop GPU) \\
 \bottomrule
 \end{tabular}%
 }
@@ -220,36 +220,37 @@ The Buccino et al.\ cohort comprises $N=15$ healthy adult participants performin
 \end{enumerate}
 
 \subsection{Cross-Subject 15-Fold LOSO Evaluation}
-Evaluation followed 15-fold LOSO cross-validation under identical loss formulations and training hyperparameters (for each fold $s \in \{1,\dots,15\}$, 12 participants supplied 2,400 training trials, 2 cyclic participants supplied 400 validation trials for model selection, and 1 held-out participant supplied 200 test trials). Supplementary Table~\ref{tab:supp_buccino} details the performance across all evaluated architectures and ablation variants.
+Evaluation followed 15-fold LOSO cross-validation under the exact same unified 20-epoch training and EA protocol (for each fold $s \in \{1,\dots,15\}$, 12 participants supplied 2,400 training trials, 2 cyclic participants supplied 400 validation trials for model selection, and 1 held-out participant supplied 200 test trials). Supplementary Table~\ref{tab:supp_buccino} details the performance across all evaluated architectures and ablation variants.
 
 \begin{table}[!htbp]
 \centering
-\caption{Cross-subject 15-fold LOSO benchmark performance on the independent Buccino et al.\ (2016) cohort ($N=15$ participants, 3,000 trials).}
+\caption{Cross-subject 15-fold LOSO benchmark performance on the independent Buccino et al.\ (2016) cohort ($N=15$ participants, 3,000 trials, unified 20-epoch protocol).}
 \label{tab:supp_buccino}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Model Architecture & Parameters & Accuracy (\%) & 95\% CI (\%) & Macro F1 (\%) \\
 \midrule
-\textbf{Proposed NVC-DelayFormer (Full Model)} & \textbf{62,340} & \textbf{79.83 $\pm$ 13.46} & \textbf{[72.38, 87.29]} & \textbf{78.49 $\pm$ 15.76} \\
---- Factorial [Off, Uniform] Ablation & 62,340 & 78.03 $\pm$ 13.21 & [70.72, 85.35] & 76.26 $\pm$ 16.38 \\
---- Direct-Only Stream (Biophysical) & 62,340 & 76.07 $\pm$ 13.21 & [68.75, 83.38] & 73.33 $\pm$ 17.61 \\
---- Latent-Only Stream (Cross-Attention) & 62,340 & 80.20 $\pm$ 10.06 & [74.63, 85.77] & 79.89 $\pm$ 10.40 \\
-Authentic 2D-EEGNet \cite{lawhern2018eegnet} & 2,018 & 74.27 $\pm$ 15.98 & [65.42, 83.11] & 73.89 $\pm$ 16.13 \\
-Handcrafted Shrinkage-LDA & -- & 85.23 $\pm$ 5.96 & [81.93, 88.53] & 85.13 $\pm$ 6.09 \\
-Handcrafted RBF-SVM & -- & 84.13 $\pm$ 6.44 & [80.57, 87.70] & 83.86 $\pm$ 6.81 \\
+\textbf{Proposed NVC-DelayFormer (Full Model)} & \textbf{62,340} & \textbf{83.20 $\pm$ 11.50} & \textbf{[76.83, 89.57]} & \textbf{82.19 $\pm$ 13.51} \\
+--- Both Priors Off ($P_{\mathrm{off}}, M_{\mathrm{off}}$) & 62,340 & 81.53 $\pm$ 11.63 & [75.09, 87.97] & 80.43 $\pm$ 13.85 \\
+--- Direct-Only Stream (Biophysical) & 62,340 & 81.00 $\pm$ 13.33 & [73.62, 88.38] & 79.06 $\pm$ 17.95 \\
+--- Latent-Only Stream (Cross-Attention) & 62,340 & 80.03 $\pm$ 16.33 & [70.99, 89.08] & 79.94 $\pm$ 16.37 \\
+Authentic 2D-EEGNet \cite{lawhern2018eegnet} & 2,018 & 76.83 $\pm$ 16.20 & [67.86, 85.80] & 76.22 $\pm$ 16.97 \\
+Handcrafted Shrinkage-LDA & -- & 79.97 $\pm$ 14.27 & [72.06, 87.87] & 77.65 $\pm$ 18.79 \\
+Handcrafted Multimodal RBF-SVM & -- & \textbf{83.70 $\pm$ 7.72} & \textbf{[79.43, 87.97]} & \textbf{83.28 $\pm$ 8.38} \\
 \bottomrule
 \end{tabular}%
 }
 \par\smallskip
-{\scriptsize Evaluated under 15-fold LOSO across 3,000 trials (200 trials per participant; 100 movement vs.\ 100 rest). Values are mean $\pm$ sample standard deviation across test participants; 95\% CIs use the $t_{14}$ distribution. Paired Wilcoxon signed-rank comparisons with the Full Model did not reach significance after Benjamini--Hochberg correction ($q \in [0.1537, 0.8469]$).}
+{\scriptsize Evaluated under 15-fold LOSO across 3,000 trials (200 trials per participant; 100 movement vs.\ 100 rest) with identical offline EA for deep and handcrafted EEG features. Values are mean $\pm$ sample SD; 95\% CIs use $t_{14}$. No paired Wilcoxon comparison against the Full Model survived Benjamini--Hochberg correction ($q \in [0.2875, 0.9780]$).}
 \end{table}
 
-\subsection{Findings on the Independent Cohort}
-Two observations emerge from this independent external evaluation:
+\subsection{Balanced Findings and Limitations on the Independent Cohort}
+Three observations emerge from this independent cross-hardware evaluation:
 \begin{enumerate}
-    \item \textbf{Cross-Hardware Performance:} On the Buccino et al.\ dataset (wearable microEEG paired with NIRScout), NVC-DelayFormer achieves $79.83\% \pm 13.46\%$ accuracy and $78.49\%$ Macro F1, exceeding standard 2D-EEGNet by +5.57\,pp (74.27\%). This demonstrates that the multimodal temporal fusion backbone transfers across sensor montages and recording devices without architectural adjustments.
-    \item \textbf{Effect of Delay Constraints Across Hardware:} On this external sensorimotor dataset, embedding neurovascular delay priors yields higher mean classification accuracy than unconstrained training (79.83\% vs.\ 78.03\%, +1.80\,pp), with the latent cross-attention stream achieving 80.20\% accuracy and 79.89\% Macro F1 (Table~\ref{tab:supp_buccino}). Although pairwise differences did not reach statistical significance after FDR adjustment, the numerical gain indicates that physiological delay priors provide stable inductive bias even under shorter trial epochs.
+    \item \textbf{Competitiveness and Lower Variance of Kernel Baselines:} On this 15-participant, 6.0\,s overt movement-execution dataset, handcrafted Multimodal RBF-SVM (83.70\% $\pm$ 7.72\%, 95\% CI: [79.43, 87.97]\%) achieves slightly higher mean accuracy and markedly lower between-participant variance than NVC-DelayFormer (83.20\% $\pm$ 11.50\%, $p = 0.9780$, $q = 0.9780$), while Shrinkage-LDA reaches 79.97\% $\pm$ 14.27\% ($p = 0.0479$ uncorrected, $q = 0.2875$). Small cross-subject training pools (12 participants per fold) increase variance for a 62,340-parameter network relative to regularized linear/kernel models, and the 6.0\,s trial window truncates the upper edge of the 3.5--6.5\,s delay prior on high-SNR overt motor execution data.
+    \item \textbf{Comparison with Deep Unimodal and Unconstrained Controls:} Relative to standard 2D-EEGNet (76.83\% $\pm$ 16.20\%), NVC-DelayFormer gained $+6.37$\,pp ($p = 0.1354$, $q = 0.2969$) on the same wearable microEEG--NIRScout recordings, and numerically exceeded its unconstrained ``Both Priors Off'' ($+1.67$\,pp, $p = 0.1513$), Direct-Only ($+2.20$\,pp), and Latent-Only ($+3.17$\,pp) variants.
+    \item \textbf{Scope of Cross-Hardware Generalization:} While the architecture executes without structural modification on a distinct hardware montage, these results provide limited evidence for external generalization superiority over well-regularized kernel/linear baselines in small, short-window sensorimotor cohorts.
 \end{enumerate}
 
 \bibliographystyle{IEEEtran}

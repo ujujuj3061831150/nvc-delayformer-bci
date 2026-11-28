@@ -1,120 +1,52 @@
-# Journal of Neural Engineering (JNE) 投稿文件包清单与投稿指南合规自查表
+# Medical Engineering & Physics (MEP-101264) R1 Major Revision 投稿文件包与自查清单
 
-**目标期刊：** *Journal of Neural Engineering* (JNE), IOP Publishing  
-**主编信息：** Prof. Warren M. Grill (Duke University, USA)  
-**稿件类型：** Research Paper（Format-Free Initial Submission 初审自由格式）  
+**目标期刊：** *Medical Engineering & Physics* (MEP), Elsevier / IPEM  
+**主编信息：** Prof. Stephen Payne, DPhil (University of Oxford, UK)  
+**稿件编号与状态：** `MEP-101264` — `DEC:MajRev:S` (R1 Major Revision, 返修截止 `04-Jan-2027`)  
 **论文标题：** Physiology-Guided Temporal Fusion for Cross-Subject EEG–fNIRS Brain–Computer Interfaces  
-**通讯作者：** 段芳 博士/讲师（Fang Duan, Ph.D., Lecturer, `nkfetsh@gmail.com`）
-**通讯作者 ORCID：** [0000-0003-0982-2206](https://orcid.org/0000-0003-0982-2206)  
-**第一作者：** 陈宏杰 硕士研究生/助理研究员（Hongjie Chen, `chenhj976@gmail.com`）  
-**第一单位：** 华侨大学信息科学与工程学院（College of Information Science and Engineering, Huaqiao University）  
-**开源代码库：** [https://github.com/ujujuj3061831150/nvc-delayformer-bci](https://github.com/ujujuj3061831150/nvc-delayformer-bci)  
+**通讯作者：** 段芳 博士/讲师（Fang Duan, Ph.D., `nkfetsh@gmail.com`, ORCID: [0000-0003-0982-2206](https://orcid.org/0000-0003-0982-2206)）  
+**第一作者：** 陈宏杰（Hongjie Chen, `chenhj976@gmail.com`）  
+**第一单位：** 华侨大学信息科学与工程学院（College of Information Science and Engineering, Huaqiao University, Xiamen 361021, China）  
+**开源代码库：** [https://github.com/ujujuj3061831150/nvc-delayformer-bci](https://github.com/ujujuj3061831150/nvc-delayformer-bci)
 
 ---
 
-> **核查状态：** 主稿与补充材料已完成全部实验口径校准（含 CrEA 迹匹配初始化、推理延迟界定、因果掩码表述规范），全部备份 PDF 与哈希已完成同步，工作区测试与全局健全性审计 100% 通过。
+## 一、 R1 返修核心交付包 (`releases/MEP-101264_R1_Submission_Pack/`)
 
-## 一、 投稿系统直接上传核心文件资产清单
-
-| 序号 | 投稿文件名称 | 格式/页数 | ScholarOne Portal File Designation | 核心校验指标与状态 |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | `manuscript/main.pdf` (或 `reports/manuscript.pdf`) | PDF / 9 页 | **Main Document** | 完整双栏图表、公式与参考文献；SHA-256 前 16 位：`B2FA1B2ECADFD6ED`。 |
-| 2 | `reports/Supplementary_Material.pdf` (或 `manuscript/supplementary.pdf`) | PDF / 4 页 | **Supplementary File** | Section S.I–S.V、Table S1–S3、Figure S1–S2；Buccino 独立队列单独训练的 15 折 LOSO 评测（79.83%）；SHA-256 前 16 位：`E474C317BC418AE3`。 |
-| 3 | `reports/Cover_Letter.pdf` | PDF / 1 页 | **Cover Letter** | 致 JNE 主编；包含通讯作者详细信息与 ORCID、原创性、伦理、利益冲突及开放代码声明；SHA-256 前 16 位：`0E01276266E56763`。 |
-| 4 | `reports/manuscript_latex_source.zip` | ZIP 压缩包 | **Source Files（如系统要求）** | 含主稿和补充材料 TeX、参考文献及全部被引用的图文件；SHA-256 前 16 位：`41747F9DDED6C8FF`；独立解压编译已通过。 |
-
----
-
-## 二、 通讯作者与作者团队完整备案信息
-
-### 1. 通讯作者（Corresponding Author）
-- **姓名：** 段芳（Fang Duan）
-- **职称/学位：** 讲师（Lecturer）/ 工学博士（Ph.D.）
-- **所属院系：** 信息科学与工程学院（College of Information Science and Engineering）
-- **所属单位：** 华侨大学（Huaqiao University）
-- **通信地址：** 中国福建省厦门市集美区集美大道 668 号（No. 668 Jimei Avenue, Jimei District, Xiamen, Fujian 361021, P. R. China）
-- **官方邮箱：** `nkfetsh@gmail.com`
-- **ORCID：** [0000-0003-0982-2206](https://orcid.org/0000-0003-0982-2206)
-
-### 2. 第一作者（First Author）
-- **姓名：** 陈宏杰（Hongjie Chen）
-- **身份/学位：** 硕士研究生 / 助理研究员（Graduate Researcher）
-- **所属院系：** 信息科学与工程学院（College of Information Science and Engineering）
-- **所属单位：** 华侨大学（Huaqiao University）
-- **通信地址：** 中国福建省厦门市集美区集美大道 668 号（No. 668 Jimei Avenue, Jimei District, Xiamen, Fujian 361021, P. R. China）
-- **个人邮箱：** `chenhj976@gmail.com`
+| 序号 | 交付文件名 | 页数 | 投稿系统对应角色 | 核心校验状态 |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | `1_AUTHOR_RESPONSE_Anonymous_MEP101264.pdf` | 6 页 | **Author Response (Anonymous)** | 严格匿名（零作者/单位/邮箱/ORCID/GitHub 信息），逐条回应 R1 (C1–C6) 与 R2 (C1–C6) |
+| 2 | `2_REVISED_MANUSCRIPT_Clean_MEP101264.pdf` | 11 页 | **Revised Manuscript (Clean)** | 非匿名洁净定稿，Abstract 189 词，正文 Sections I–VII 4,482 词（`texcount` 全文文本 4,850 词 `<= 5,000`），9 幅图表（`<= 12`），`0 Overfull \hbox` |
+| 3 | `2b_REVISED_MANUSCRIPT_TrackedChanges_MEP101264.pdf` | 14 页 | **Revised Manuscript (Tracked Changes)** | 基于 Git 基线 `mep-101264-initial-submission` 由 `latexdiff` 生成 |
+| 4 | `3_SUPPLEMENTARY_MATERIAL_Clean_MEP101264.pdf` | 4 页 | **Supplementary Material (Clean)** | Sections S.I–S.V，Tables S1–S3（Table S1 69.02% 与正文 Table VIb 100% 同步），Figs. S1–S2 |
+| 5 | `3b_SUPPLEMENTARY_MATERIAL_TrackedChanges_MEP101264.pdf` | 5 页 | **Supplementary Material (Tracked Changes)** | 基于 Git 基线由 `latexdiff` 生成 |
+| 6 | `4_SOURCE_FILES_Clean_NonAnonymous_MEP101264.zip` | ZIP | **Source Files (Clean Non-Anonymous)** | 含 `main.tex`、`supplementary.tex`、`references.bib` 与 5 张矢量 `.pdf` 图，独立沙盒一次编译通过 |
+| 7 | `5_COVER_LETTER_MEP101264.pdf` | 1 页 | **Cover Letter** | 致主编 Prof. Stephen Payne，含伦理、授权、AI 披露与一致的作者邮箱（`nkfetsh@gmail.com` / `chenhj976@gmail.com`） |
 
 ---
 
-## 三、 对照 IOP Publishing / JNE 投稿指南逐项核对与缺漏补全表
+## 二、 统一单代码单协议 核心定稿指标核对
 
-依据 IOP Publishing 官方《Author Guidelines》及《Journal of Neural Engineering Instructions for Authors》，逐项核对检查并落实：
-
-| 指南规范条目 | IOP / JNE 官方要求 | 本次投稿状态 | 核对落实细节与补全证据 |
-| :--- | :--- | :---: | :--- |
-| **1. 稿件范围契合度 (Scope & Fit)** | 跨学科结合神经科学与工程学；报道显著非增量突破 | **完全符合** | 针对 EEG–fNIRS 毫秒与秒级时间尺度失配瓶颈，提出神经血管耦合时滞先验网络，消除跨模态虚假未来关联。 |
-| **2. 投稿信格式与收件人 (Addressee)** | 需明确致信主编，陈述研究价值与关键贡献 | **完全符合** | 致信 JNE 主编 Prof. Warren M. Grill (Duke University)，涵盖 4 大核心突破与理论/工程价值。 |
-| **3. 通讯作者信息 (Contact Details)** | 须包含通讯作者姓名、单位、地址、邮箱及 ORCID | **完全补全** | 投稿信顶部与底部落款完整列明段芳博士职称、华侨大学详细地址、邮箱与 ORCID。 |
-| **4. 礼貌严谨态度 (Polite Attitude)** | 表达谦逊合作意愿，随时配合审稿需要 | **完全落实** | 投稿信结尾设置专属礼貌陈述：“随时乐意为编辑部与审稿人提供额外数据、说明或分析中间制品，全过程竭诚服务”。 |
-| **5. 原创性与独家性 (Originality)** | 论文为原创成果，未曾公开发表且未一稿多投 | **完全符合** | 投稿信与手稿中均作出强制 Originality & Exclusivity 声明。 |
-| **6. 预印本与会议披露 (Preprint Policy)** | 必须披露预印本 (arXiv/bioRxiv) 或会议衍生版本 | **完全补全** | 投稿信中明确披露：“No preprint or prior conference version of this work exists, and no text recycling has occurred”。 |
-| **7. 作者署名同意书 (Authorship)** | 全体作者均审阅、认可并同意投稿本刊 | **完全符合** | 投稿信明确声明全体作者知情同意。 |
-| **8. 伦理审查合规 (Ethical Approval)** | 准确说明各原始数据集的审批和同意情况 | **已核对** | TU Berlin 原始研究批号为 `SH_01_20150330`；Buccino 原论文报告 University of Houston IRB 审批和书面知情同意。 |
-| **9. 利益冲突声明 (Conflict of Interest)** | 必须明确声明有无经济或非经济竞争利益 | **完全符合** | 声明无任何利益冲突（The authors declare no competing interests）。 |
-| **10. 基金资助说明 (Funding Statement)** | 须明确资助来源或声明无专项外部资助 | **完全补全** | 投稿信与手稿确认无专项外部基金资助偏倚。 |
-| **11. 数据与开源代码 (Data & Code)** | 倡导开放科学，提供代码与数据复现路径 | **完全符合** | 附上公开仓库 [GitHub/ujujuj3061831150/nvc-delayformer-bci](https://github.com/ujujuj3061831150/nvc-delayformer-bci)，权重与测试代码全开放。 |
-| **12. 外部独立队列评估 (External Cohort)** | 在不同采集设备和任务协议上评估架构 | **已完成** | 补充材料 Section S.V 包含 Buccino et al. 2016 队列单独训练的 15 折 LOSO 评测（79.83%）；不等同于跨队列权重直接迁移。 |
-| **13. 无未证实首创词 (Overclaiming Ban)** | 严禁无据宣称 first, novel, pioneering, superior | **完全符合** | 经全局审计脚本断言核查，全面杜绝无证据首创宣称。 |
+- **主模型定义与训练协议：** `src/models/nvc_net.py::NVCDelayFormer`（63,932 参数，$\lambda_{\mathrm{recon}}=0.1$）；全部分类模型统一 `20 epochs, batch size 64, AdamW lr=1.5e-3, weight_decay=0.01`，轮换 5 人验证集，相同离线 EA，精确整数试次双侧 Wilcoxon + BH-FDR。
+- **TU Berlin Mental Arithmetic (`N=29`)：**
+  - **Table I (3-Seed Grand Mean):** NVC-DelayFormer **77.39% ± 0.77%** (95% CI `[73.64, 81.15]%`, Seed 42: **76.84% ± 9.54%**)。显著优于其余 11 个对照（全局 12 重 BH $q \le 0.0362$），数值领先 `Standard 2D-EEGNet`（76.13%，$+1.26$\,pp, $p=0.4549$）。
+  - **Table II (Stream & 2×2 析因，Seed 42 = 76.84%):** `Without EA` 74.60%, `Latent-Only` 74.31%, `Direct-Only` 74.25%, `Delay Prior Only` 75.98%, `Causal Mask Only` 75.40% ($p=0.0318$), `Both Priors Off` 75.11% ($-1.72$\,pp, $p=0.0440$)。
+  - **Table III (独立组件隔离，Seed 42 = 76.84%):** `Fixed Equal Fusion (g=0.5)` 77.01% ($p=0.9567$), `w/o Shallow L2 Margin` 76.61%, `w/o Entropy Input` 76.55%, `w/o Aux HbO Recon` 76.32%, `w/o Stream DropPath` 76.03%, `w/o Branch Aux CE` 75.57%。
+  - **Table IV (受控输入扰动):** Within-class EEG perm 76.52% ($-0.32$\,pp, $q=0.5362$), Circular EEG 5.0 s shift 75.52% ($-1.32$\,pp, $q=0.0354$), Circular fNIRS 5.0 s shift 72.53% ($-4.31$\,pp, $q=5.92\times 10^{-4}$), Across-class EEG perm 59.80% ($q=1.86\times 10^{-8}$), Causal EEG low-pass ($f_c=2.54$\,Hz) 56.15% ($q=9.31\times 10^{-8}$)。
+  - **Sequential CrEA 离线模拟（同批 Seed-42 权重）：** Trace-Matched CrEA **72.93% ± 11.91%**（保留率 94.9%, trial-8 误差 29.40%），Unscaled CrEA 73.33% ± 10.76%（95.4%）。
+- **Table V (11 模型单会话性能剖析与窗长扫描):** GPU 前向 5.00 ms（P99 10.53 ms）/ CPU 5.41 ms（P99 8.70 ms），CPU 因果预处理+CrEA 0.62 ms；短窗 (`10.0, 7.5, 5.0, 3.0 s`) 准确率 `75.92% / 77.36% / 76.55% / 76.26%`，ITR `1.22 / 1.83 / 2.57 / 4.19` bits/min（明确界定已排除试次间歇与提示开销）。
+- **Table VI & Table S3 (独立跨范式/设备评测):**
+  - `28-ch n-back` (`N=26`, CAR 前剔除 EOG): **71.74% ± 13.56%**（对比 30-ch EOG 保留组 `71.85%` 量化眼电干扰）。
+  - `Motor Imagery` (`N=29`, 主文 Table VIb 与 Table S1 完全同步): **69.02% ± 11.10%**（$P_{\mathrm{off}},M_{\mathrm{off}}$ 68.62%, $p=0.7245$）。
+  - `Buccino SMR` (`N=15`, Supp Table S3): **83.20% ± 11.50%** vs. `RBF-SVM` **83.70% ± 7.72%** ($q=0.9780$)。
 
 ---
 
-## 四、 ScholarOne 投稿系统表单填报一览表（即拷即用）
+## 三、 ScholarOne 提交注意事项与质量门禁
 
-### 1. 论文基础元数据（Manuscript Details）
-- **Article Type:** Research Paper
-- **Full Title:** Physiology-Guided Temporal Fusion for Cross-Subject EEG–fNIRS Brain–Computer Interfaces
-- **Running Head / Short Title:** NVC-DelayFormer for Cross-Subject EEG–fNIRS BCIs
-- **Subject / Topic Area:** Brain–Computer Interfaces & Neural Signal Processing
-- **Keywords:** Brain–computer interface, cross-subject decoding, electroencephalography, functional near-infrared spectroscopy, neurovascular coupling, temporal fusion.
-
-### 2. 摘要文本（Abstract）
-```text
-Objective: To improve cross-subject EEG-fNIRS decoding by incorporating neurovascular delay priors into multimodal fusion.
-Approach: NVC-DelayFormer combines convolutional EEG and optical encoders through cross-attention with delay priors and token timestamp masks. Entropy-guided gating integrates deep attention features with spectral summaries. Evaluation used participant-isolated leave-one-subject-out validation, with separate participants for training, checkpoint selection, and testing.
-Main results: Across 29 participants and three seeds, mean accuracy was 78.22%, compared with 72.89% for standard 2D-EEGNet (p = 1.10e-4), with primary-seed accuracy reaching 79.37%. Under trace-matched source reference initialization, recursive covariance alignment reduced relative covariance error from 45.15% after one trial to 29.38% after eight trials. In task-specific evaluations, accuracy was 73.24% for working memory and 66.32% for motor imagery.
-Significance: By embedding neurovascular timing constraints, NVC-DelayFormer achieves cross-subject generalization across cognitive and sensorimotor tasks. Operating with 63,932 parameters (17.5× smaller than representative transformers) and 2.22 ms single-trial forward execution latency on an NVIDIA RTX 4060 GPU, the compact architecture is suitable for prospective zero-calibration BCI deployment.
-```
-
-### 3. 推荐独立审稿人（Suggested Reviewers）
-*注：均为混合 EEG–fNIRS、脑机接口与神经工程领域的国际知名学者，无学术合作或机构利益冲突。*
-
-1. **Prof. Chang-Hwan Im**
-   - **Affiliation:** Department of Biomedical Engineering, Hanyang University, Seoul, South Korea
-   - **E-mail:** `ich@hanyang.ac.kr`
-   - **Expertise:** Hybrid EEG–fNIRS BCI, multimodal neural signal processing, mental arithmetic decoding.
-   - **Reason:** World-renowned authority in hybrid EEG-fNIRS instrumentation and decoding algorithms.
-
-2. **Prof. Sungho Jo**
-   - **Affiliation:** School of Computing, Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea
-   - **E-mail:** `shjo@kaist.ac.kr`
-   - **Expertise:** Brain–computer interfaces, deep learning biosignal decoding, cross-subject adaptation.
-   - **Reason:** Leading expert in robust machine learning models for non-invasive neural decoders.
-
-3. **Prof. Stéphane Perrey**
-   - **Affiliation:** EuroMov Digital Health in Motion, Univ Montpellier, IMT Mines Ales, Montpellier, France
-   - **E-mail:** `stephane.perrey@umontpellier.fr`
-   - **Expertise:** Functional near-infrared spectroscopy (fNIRS), neurovascular coupling, motor neuroimaging.
-   - **Reason:** Extensive expertise in physiological interpretation of hemodynamic and electrophysiological responses.
-
----
-
-## 五、 全流程质量与代码一致性验证
-
-- [x] **单元测试全覆盖：** `pytest tests/` 26/26 项全部通过（100%）。
-- [x] **全局健全性审计：** `python tests/audit_codebase_soundness.py` 12 维度 48 项断言 100% 通过。
-- [x] **投稿信页数：** `reports/Cover_Letter.pdf` 1 页。
-- [x] **主论文页数：** `manuscript/main.pdf` 9 页双栏（含新增架构图）。
-- [x] **补充材料页数：** `reports/Supplementary_Material.pdf` 4 页双栏。
-- [x] **独立外部数据集对齐：** 当前 62,340 参数配置完整重跑 Buccino et al. 2016 的 15 折 LOSO，平均准确率 79.83%。
-- [x] **无数据集3残留：** 全仓库及文档中彻底杜绝 “数据集3” 或 “天津数据”。
-- [x] **析因消融逐折数据溯源口径：** 在 `reports/factorial_and_attention_results.json` 中，全模型（79.37%）、仅时延先验（78.33%）和仅因果掩码（74.66%）均具备完整的 29 折逐人测试准确率数组；双先验关闭组（74.43%）作为历史汇总基准保留其均值、标准差与配对 $p$ 值（$p=6.05\times 10^{-5}$），客观呈现其归档状态，不夸大宣称四组均已补齐逐折数组。
+1. **作者邮箱核对：** 正文 [main.tex](file:///e:/课题4/manuscript/main.tex#L39)、补充材料 [Supplementary_Material.tex](file:///e:/课题4/reports/Supplementary_Material.tex#L40) 与投稿信 [Cover_Letter_MEP.tex](file:///e:/课题4/reports/Cover_Letter_MEP.tex#L57) 均使用 `chenhj976@gmail.com` 与 `nkfetsh@gmail.com`；ScholarOne 表单请核对完全一致。
+2. **自动化测试门禁：**
+   - `pytest tests/ -q` (`26/26 passed`)
+   - `python tests/audit_codebase_soundness.py` (`48/48 passed`)
+   - `python reproduce_benchmark.py --eval-checkpoint` & `--train-fold 5` (`85.00%`)
+   - `python scripts/run_global_qc_audit.py`（所有 Gate 全绿，ZIP 沙盒编译通过）

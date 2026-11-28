@@ -2,43 +2,89 @@
   "EEG-CNN": {
     "params": 6850,
     "macs": 16.18,
-    "median_ms": 0.51,
-    "p99_ms": 1.41
+    "median_ms": 0.469,
+    "p99_ms": 1.273,
+    "cpu_median_ms": 1.49,
+    "cpu_p99_ms": 2.521
   },
   "fNIRS-CNN": {
     "params": 17154,
     "macs": 1.56,
-    "median_ms": 0.38,
-    "p99_ms": 1.25
+    "median_ms": 0.341,
+    "p99_ms": 0.686,
+    "cpu_median_ms": 0.261,
+    "cpu_p99_ms": 0.717
   },
   "Feature-Concat": {
     "params": 23682,
     "macs": 17.74,
-    "median_ms": 0.8,
-    "p99_ms": 2.07
+    "median_ms": 0.689,
+    "p99_ms": 1.674,
+    "cpu_median_ms": 1.41,
+    "cpu_p99_ms": 2.268
   },
   "Standard-Attention": {
     "params": 40450,
-    "macs": 24.8,
-    "median_ms": 1.37,
-    "p99_ms": 2.9
+    "macs": 24.77,
+    "median_ms": 1.083,
+    "p99_ms": 2.828,
+    "cpu_median_ms": 1.775,
+    "cpu_p99_ms": 2.899
+  },
+  "FGANet": {
+    "params": 32325,
+    "macs": 17.74,
+    "median_ms": 0.981,
+    "p99_ms": 2.888,
+    "cpu_median_ms": 1.528,
+    "cpu_p99_ms": 2.494
+  },
+  "EFMLNet": {
+    "params": 36354,
+    "macs": 17.75,
+    "median_ms": 0.952,
+    "p99_ms": 2.441,
+    "cpu_median_ms": 2.245,
+    "cpu_p99_ms": 3.929
+  },
+  "MBC-ATT": {
+    "params": 57218,
+    "macs": 31.8,
+    "median_ms": 1.496,
+    "p99_ms": 3.359,
+    "cpu_median_ms": 2.898,
+    "cpu_p99_ms": 4.607
+  },
+  "Standard 2D-EEGNet": {
+    "params": 2578,
+    "macs": 15.99,
+    "median_ms": 0.364,
+    "p99_ms": 0.902,
+    "cpu_median_ms": 1.429,
+    "cpu_p99_ms": 2.37
   },
   "ATCNet": {
-    "params": 115200,
-    "macs": 42.3,
-    "median_ms": 4.85,
-    "p99_ms": 8.2
+    "params": 113658,
+    "macs": 35.32,
+    "median_ms": 6.96,
+    "p99_ms": 11.685,
+    "cpu_median_ms": 7.169,
+    "cpu_p99_ms": 12.78
   },
   "EEG Conformer": {
-    "params": 1120000,
-    "macs": 185.4,
-    "median_ms": 18.5,
-    "p99_ms": 28.4
+    "params": 802306,
+    "macs": 83.89,
+    "median_ms": 3.563,
+    "p99_ms": 7.19,
+    "cpu_median_ms": 5.569,
+    "cpu_p99_ms": 10.016
   },
   "NVC-DelayFormer": {
     "params": 63932,
     "macs": 24.79,
-    "median_ms": 2.22,
-    "p99_ms": 4.48
+    "median_ms": 4.999,
+    "p99_ms": 10.529,
+    "cpu_median_ms": 5.409,
+    "cpu_p99_ms": 8.7
   }
 }

@@ -88,7 +88,7 @@ def generate_figure():
     ax1.plot(bin_centers, hist_norm, color='#0F4D92', lw=2.0, label='Attention', zorder=4)
     ax1.fill_between(bin_centers, 0, hist_norm, color='#0F4D92', alpha=0.18, zorder=2)
 
-    ax1.set_xlabel(r'Hemodynamic Delay $\delta = t_j - t_i$ (s)', fontsize=9.0, labelpad=3)
+    ax1.set_xlabel(r'Hemodynamic Delay $\delta = t_{\mathrm{fNIRS}} - t_{\mathrm{EEG}}$ (s)', fontsize=8.4, labelpad=3)
     ax1.set_ylabel('Normalized lag profile', fontsize=8.0, labelpad=3)
     ax1.set_xlim(-2.0, 10.0)
     ax1.set_ylim(0.0, 1.30)

@@ -1,6 +1,6 @@
 """
 Script to apply fine-grained polishing to manuscript/main.tex
-adhering strictly to IEEE TBME standards and AGENTS.md rules.
+adhering strictly to Medical Engineering & Physics (MEP) standards.
 """
 import re
 

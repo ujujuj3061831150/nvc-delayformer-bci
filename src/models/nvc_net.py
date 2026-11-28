@@ -561,13 +561,13 @@ class NVCDelayFormer(nn.Module):
         recon_target: Optional[torch.Tensor] = None,
         shallow_weight: Optional[torch.Tensor] = None,
         aux_weight: float = 0.2,
-        recon_weight: float = 1.0,
+        recon_weight: float = 0.1,
         margin_weight: float = 0.08,
         criterion: Optional[nn.Module] = None
     ) -> Tuple[torch.Tensor, dict]:
         """
         Computes composite multi-task loss conforming strictly to Eq. (8):
-        L_total = L_joint + 0.2 * (L_deep + L_shallow) + 1.0 * L_recon + 0.08 * ||w_shallow,1 - w_shallow,0||_2^2
+        L_total = L_joint + 0.2 * (L_deep + L_shallow) + 0.1 * L_recon + 0.08 * ||w_shallow,1 - w_shallow,0||_2^2
         """
         loss_fn = criterion if criterion is not None else F.cross_entropy
         loss_joint = loss_fn(joint_logits, targets)

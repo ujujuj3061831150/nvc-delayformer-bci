@@ -2,170 +2,261 @@
   "hardware_info": {
     "os": "Windows-10-10.0.26100-SP0",
     "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
-    "python_version": "3.11.9",
     "torch_version": "2.11.0+cu128",
-    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
-    "cpu_count": "LAPTOP-J8AT0ILK"
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
   },
-  "protocol": {
-    "batch_size": 1,
-    "eeg_shape": [
-      1,
-      30,
-      1000
-    ],
-    "fnirs_shape": [
-      1,
-      72,
-      124
-    ],
-    "warmup_runs": 1000,
-    "timed_runs": 5000
+  "causal_preprocessing_cpu": {
+    "causal_eeg_iir_car_cpu": {
+      "median_ms": 0.201,
+      "mean_ms": 0.211,
+      "p99_ms": 0.367
+    },
+    "causal_fnirs_iir_mbll_cpu": {
+      "median_ms": 0.076,
+      "mean_ms": 0.082,
+      "p99_ms": 0.171
+    },
+    "crea_whitening_cpu": {
+      "median_ms": 0.335,
+      "mean_ms": 0.369,
+      "p99_ms": 0.861
+    },
+    "total_preprocessing_cpu": {
+      "median_ms": 0.617,
+      "mean_ms": 0.662,
+      "p99_ms": 1.196
+    }
   },
   "models": {
-    "EEGNet": {
-      "num_params": 6850,
-      "macs": 16176064,
-      "m_macs": 16.18,
+    "EEG-CNN": {
+      "params": 6850,
       "flops": 32352128,
+      "macs": 16176064,
       "m_flops": 32.35,
+      "m_macs": 16.18,
       "cpu_latency": {
-        "mean_ms": 1.909,
-        "std_ms": 4.311,
-        "median_ms": 1.717,
-        "p95_ms": 2.58,
-        "p99_ms": 4.293,
-        "min_ms": 1.064,
-        "max_ms": 176.956,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 1.503,
+        "std_ms": 0.362,
+        "median_ms": 1.49,
+        "p95_ms": 2.199,
+        "p99_ms": 2.521
       },
       "gpu_latency": {
-        "mean_ms": 0.815,
-        "std_ms": 0.575,
-        "median_ms": 0.729,
-        "p95_ms": 1.501,
-        "p99_ms": 2.004,
-        "min_ms": 0.426,
-        "max_ms": 20.199,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 0.517,
+        "std_ms": 0.144,
+        "median_ms": 0.469,
+        "p95_ms": 0.842,
+        "p99_ms": 1.273
       }
     },
     "fNIRS-CNN": {
-      "num_params": 17154,
-      "macs": 1559680,
-      "m_macs": 1.56,
+      "params": 17154,
       "flops": 3119360,
+      "macs": 1559680,
       "m_flops": 3.12,
+      "m_macs": 1.56,
       "cpu_latency": {
-        "mean_ms": 0.476,
-        "std_ms": 2.214,
-        "median_ms": 0.362,
-        "p95_ms": 0.765,
-        "p99_ms": 1.09,
-        "min_ms": 0.2,
-        "max_ms": 147.588,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 0.331,
+        "std_ms": 0.122,
+        "median_ms": 0.261,
+        "p95_ms": 0.532,
+        "p99_ms": 0.717
       },
       "gpu_latency": {
-        "mean_ms": 0.658,
-        "std_ms": 0.359,
-        "median_ms": 0.589,
-        "p95_ms": 1.234,
-        "p99_ms": 1.684,
-        "min_ms": 0.323,
-        "max_ms": 7.344,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 0.365,
+        "std_ms": 0.076,
+        "median_ms": 0.341,
+        "p95_ms": 0.559,
+        "p99_ms": 0.686
       }
     },
     "Feature-Concat": {
-      "num_params": 23682,
-      "macs": 17735616,
-      "m_macs": 17.74,
+      "params": 23682,
       "flops": 35471232,
+      "macs": 17735616,
       "m_flops": 35.47,
+      "m_macs": 17.74,
       "cpu_latency": {
-        "mean_ms": 2.072,
-        "std_ms": 3.61,
-        "median_ms": 1.877,
-        "p95_ms": 2.761,
-        "p99_ms": 3.897,
-        "min_ms": 1.239,
-        "max_ms": 166.002,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 1.571,
+        "std_ms": 0.295,
+        "median_ms": 1.41,
+        "p95_ms": 2.083,
+        "p99_ms": 2.268
       },
       "gpu_latency": {
-        "mean_ms": 0.938,
-        "std_ms": 0.617,
-        "median_ms": 0.785,
-        "p95_ms": 1.481,
-        "p99_ms": 2.575,
-        "min_ms": 0.624,
-        "max_ms": 24.058,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 0.777,
+        "std_ms": 0.238,
+        "median_ms": 0.689,
+        "p95_ms": 1.38,
+        "p99_ms": 1.674
       }
     },
     "Standard-Attention": {
-      "num_params": 40450,
-      "macs": 24767424,
-      "m_macs": 24.77,
+      "params": 40450,
       "flops": 49534848,
+      "macs": 24767424,
       "m_flops": 49.53,
+      "m_macs": 24.77,
       "cpu_latency": {
-        "mean_ms": 2.579,
-        "std_ms": 4.268,
-        "median_ms": 2.384,
-        "p95_ms": 3.455,
-        "p99_ms": 4.677,
-        "min_ms": 1.508,
-        "max_ms": 189.791,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 1.916,
+        "std_ms": 0.326,
+        "median_ms": 1.775,
+        "p95_ms": 2.608,
+        "p99_ms": 2.899
       },
       "gpu_latency": {
-        "mean_ms": 1.197,
-        "std_ms": 0.753,
-        "median_ms": 1.07,
-        "p95_ms": 1.797,
-        "p99_ms": 2.476,
-        "min_ms": 0.965,
-        "max_ms": 24.908,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 1.188,
+        "std_ms": 0.305,
+        "median_ms": 1.083,
+        "p95_ms": 1.67,
+        "p99_ms": 2.828
+      }
+    },
+    "FGANet": {
+      "params": 32325,
+      "flops": 35487872,
+      "macs": 17743936,
+      "m_flops": 35.49,
+      "m_macs": 17.74,
+      "cpu_latency": {
+        "mean_ms": 1.686,
+        "std_ms": 0.312,
+        "median_ms": 1.528,
+        "p95_ms": 2.296,
+        "p99_ms": 2.494
+      },
+      "gpu_latency": {
+        "mean_ms": 1.133,
+        "std_ms": 0.373,
+        "median_ms": 0.981,
+        "p95_ms": 1.992,
+        "p99_ms": 2.888
+      }
+    },
+    "EFMLNet": {
+      "params": 36354,
+      "flops": 35504000,
+      "macs": 17752000,
+      "m_flops": 35.5,
+      "m_macs": 17.75,
+      "cpu_latency": {
+        "mean_ms": 2.381,
+        "std_ms": 0.546,
+        "median_ms": 2.245,
+        "p95_ms": 3.404,
+        "p99_ms": 3.929
+      },
+      "gpu_latency": {
+        "mean_ms": 1.078,
+        "std_ms": 0.327,
+        "median_ms": 0.952,
+        "p95_ms": 1.942,
+        "p99_ms": 2.441
+      }
+    },
+    "MBC-ATT": {
+      "params": 57218,
+      "flops": 63598464,
+      "macs": 31799232,
+      "m_flops": 63.6,
+      "m_macs": 31.8,
+      "cpu_latency": {
+        "mean_ms": 3.207,
+        "std_ms": 0.629,
+        "median_ms": 2.898,
+        "p95_ms": 4.375,
+        "p99_ms": 4.607
+      },
+      "gpu_latency": {
+        "mean_ms": 1.694,
+        "std_ms": 0.443,
+        "median_ms": 1.496,
+        "p95_ms": 2.722,
+        "p99_ms": 3.359
+      }
+    },
+    "Standard 2D-EEGNet": {
+      "params": 2578,
+      "flops": 31970688,
+      "macs": 15985344,
+      "m_flops": 31.97,
+      "m_macs": 15.99,
+      "cpu_latency": {
+        "mean_ms": 1.546,
+        "std_ms": 0.262,
+        "median_ms": 1.429,
+        "p95_ms": 2.074,
+        "p99_ms": 2.37
+      },
+      "gpu_latency": {
+        "mean_ms": 0.409,
+        "std_ms": 0.133,
+        "median_ms": 0.364,
+        "p95_ms": 0.664,
+        "p99_ms": 0.902
+      }
+    },
+    "ATCNet": {
+      "params": 113658,
+      "flops": 70644160,
+      "macs": 35322080,
+      "m_flops": 70.64,
+      "m_macs": 35.32,
+      "cpu_latency": {
+        "mean_ms": 8.13,
+        "std_ms": 1.888,
+        "median_ms": 7.169,
+        "p95_ms": 11.841,
+        "p99_ms": 12.78
+      },
+      "gpu_latency": {
+        "mean_ms": 7.328,
+        "std_ms": 1.167,
+        "median_ms": 6.96,
+        "p95_ms": 9.722,
+        "p99_ms": 11.685
+      }
+    },
+    "EEG Conformer": {
+      "params": 802306,
+      "flops": 167771392,
+      "macs": 83885696,
+      "m_flops": 167.77,
+      "m_macs": 83.89,
+      "cpu_latency": {
+        "mean_ms": 6.391,
+        "std_ms": 1.719,
+        "median_ms": 5.569,
+        "p95_ms": 9.308,
+        "p99_ms": 10.016
+      },
+      "gpu_latency": {
+        "mean_ms": 3.906,
+        "std_ms": 0.886,
+        "median_ms": 3.563,
+        "p95_ms": 6.039,
+        "p99_ms": 7.19
       }
     },
     "NVC-DelayFormer": {
-      "num_params": 63932,
-      "macs": 24787904,
-      "m_macs": 24.79,
+      "params": 63932,
       "flops": 49575808,
+      "macs": 24787904,
       "m_flops": 49.58,
+      "m_macs": 24.79,
       "cpu_latency": {
-        "mean_ms": 4.438,
-        "std_ms": 6.26,
-        "median_ms": 3.73,
-        "p95_ms": 5.952,
-        "p99_ms": 7.071,
-        "min_ms": 2.824,
-        "max_ms": 201.2,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 6.058,
+        "std_ms": 1.291,
+        "median_ms": 5.409,
+        "p95_ms": 8.185,
+        "p99_ms": 8.7
       },
       "gpu_latency": {
-        "mean_ms": 5.699,
-        "std_ms": 3.318,
-        "median_ms": 4.935,
-        "p95_ms": 8.838,
-        "p99_ms": 13.413,
-        "min_ms": 3.853,
-        "max_ms": 92.635,
-        "warmup_runs": 1000,
-        "timed_runs": 5000
+        "mean_ms": 5.46,
+        "std_ms": 1.423,
+        "median_ms": 4.999,
+        "p95_ms": 9.087,
+        "p99_ms": 10.529
       }
     }
   }

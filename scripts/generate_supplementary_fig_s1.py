@@ -61,10 +61,18 @@ def main():
                   ecolor=COLOR_MI, elinewidth=1.1, capsize=2.5, capthick=0.9,
                   markersize=4.5, zorder=4, label='Motor Imagery (MI)')
 
-    ax_a.text(0.03, 0.94, "MA (+5.12 pp, $p < 0.001$)", transform=ax_a.transAxes, va="top", ha="left",
-              fontsize=8.0, fontweight="bold", color=COLOR_MA)
-    ax_a.text(0.98, 0.05, "MI ($p = 0.58$)", transform=ax_a.transAxes, va="bottom", ha="right",
-              fontsize=8.0, fontweight="bold", color=COLOR_MI)
+    import scipy.stats as stats
+    ma_p_peak = float(ma_summary.get("p_8s_vs_0s", 1.0))
+    ma_delta = float(ma_means[-1] - ma_means[0])
+    ma_p_str = "p < 0.001" if ma_p_peak < 0.001 else f"p = {ma_p_peak:.3f}"
+    mi_p_val = float(mi_investigation.get("p_8s_vs_0s", 1.0))
+    mi_delta = float(mi_means[-1] - mi_means[0])
+    mi_p_str = "p < 0.001" if mi_p_val < 0.001 else f"p = {mi_p_val:.3f}"
+
+    ax_a.text(0.03, 0.94, f"MA (8 vs 0 s: {ma_delta:+.2f} pp, ${ma_p_str}$)", transform=ax_a.transAxes, va="top", ha="left",
+              fontsize=7.6, fontweight="bold", color=COLOR_MA)
+    ax_a.text(0.98, 0.05, f"MI (8 vs 0 s: {mi_delta:+.2f} pp, ${mi_p_str}$)", transform=ax_a.transAxes, va="bottom", ha="right",
+              fontsize=7.6, fontweight="bold", color=COLOR_MI)
 
     ax_a.set_xlabel(r"Inference Candidate Delay $\bar{\tau}$ (s)", fontsize=8.0, labelpad=3)
     ax_a.set_ylabel("Grand Mean LOSO Accuracy (%)", fontsize=8.0, labelpad=3)
@@ -114,10 +122,20 @@ def main():
     ax_b.axhline(50.0, color="#888888", linestyle="--", linewidth=0.8, zorder=1)
 
     # Statistical bracket: Full vs Both Off
-    bracket_y = 82.5
+    bracket_y = max(ma_fact_means[0], ma_fact_means[3]) + max(ma_fact_ses[0], ma_fact_ses[3]) + 1.8
+    ma_full_folds = np.asarray(ma_factorial["P_on_M_on (Full Architecture)"]["fold_accs"], dtype=float)
+    ma_off_folds = np.asarray(ma_factorial["P_off_M_off (Uniform / Standard)"]["fold_accs"], dtype=float)
+    fact_delta = float(ma_full_folds.mean() - ma_off_folds.mean())
+    fact_p = float(ma_summary.get("p_factorial_full_vs_off", 1.0))
+    if fact_p < 1e-3:
+        exp = int(np.floor(np.log10(fact_p)))
+        mant = fact_p / (10.0 ** exp)
+        fact_p_tex = rf"p = {mant:.2f}\times 10^{{{exp}}}"
+    else:
+        fact_p_tex = f"p = {fact_p:.4f}"
     ax_b.plot([x[0] - width/2, x[0] - width/2, x[3] - width/2, x[3] - width/2],
               [bracket_y - 0.8, bracket_y, bracket_y, bracket_y - 0.8], color=COLOR_MA, lw=0.9)
-    ax_b.text((x[0] + x[3]) / 2 - width/2, bracket_y + 0.5, r"$+4.94\,\mathrm{pp}$ ($p = 6.05\times 10^{-5}$)",
+    ax_b.text((x[0] + x[3]) / 2 - width/2, bracket_y + 0.5, rf"$+{fact_delta:.2f}\,\mathrm{{pp}}$ (${fact_p_tex}$)",
               ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=COLOR_MA)
 
     ax_b.set_xticks(x)

@@ -56,8 +56,8 @@ def main():
                           'mean_gain_pp':mean, 't_ci95_pp':[mean-half,mean+half],
                           'n_positive_participants':int(np.count_nonzero(gain > 0))})
     left.axvline(0, color='#999999', lw=.8, ls='--', zorder=1)
-    left.set(xlim=(-12.5, 32.5), ylim=(2.5, -.5), yticks=range(3),
-             yticklabels=[v[0] for v in comparisons], xticks=[-10, 0, 10, 20, 30])
+    left.set(xlim=(-20.0, 22.0), ylim=(2.5, -.5), yticks=range(3),
+             yticklabels=[v[0] for v in comparisons], xticks=[-15, 0, 15])
     left.tick_params(axis='y', length=0, pad=5, labelsize=8.0)
     left.set_xlabel('Paired accuracy gain (pp)', fontsize=8, labelpad=4)
     left.set_title(r'$\bf{(a)}$ Cross-Subject Gains', loc='left', fontsize=9.1,

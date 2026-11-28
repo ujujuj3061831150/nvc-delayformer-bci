@@ -313,10 +313,10 @@ def run_training_experiment(
 def train_single_loso_fold(
     test_sub: int,
     seed_base: int = 42,
-    epochs: int = 12,
-    batch_size: int = 256,
-    lr: float = 3e-3,
-    weight_decay: float = 0.05,
+    epochs: int = 20,
+    batch_size: int = 64,
+    lr: float = 1.5e-3,
+    weight_decay: float = 0.01,
     all_subs: List[int] = None,
     device: torch.device = None,
     proc_dir: Path = Path("data/processed"),
@@ -333,7 +333,8 @@ def train_single_loso_fold(
 ) -> dict:
     """
     Standardized, authentic single-fold LOSO trainer adhering strictly to the
-    paper's 29-fold evaluation protocol (Train 23 / Val 5 / Test 1, with EA and 1e4 fNIRS scaling).
+    paper's 29-fold unified Route A evaluation protocol (Train 23 / Val 5 / Test 1,
+    20 epochs, bs=64, AdamW lr=1.5e-3, wd=0.01, recon_weight=0.1, EA and 1e4 fNIRS scaling).
     """
     if all_subs is None:
         all_subs = list(range(1, 30))
@@ -341,8 +342,7 @@ def train_single_loso_fold(
         has_gpu = torch.cuda.is_available() and torch.cuda.device_count() > 0
         device = torch.device("cuda" if has_gpu else "cpu")
 
-    # 1. Deterministic seed & subject partition
-    set_seed(seed_base + test_sub)
+    # 1. Subject partition
     pool = [s for s in all_subs if s != test_sub]
     start_idx = (test_sub - 1) % len(pool)
     val_ids = [pool[(start_idx + i) % len(pool)] for i in range(5)]
@@ -383,7 +383,8 @@ def train_single_loso_fold(
 
     te_e, te_f, te_l = cache[test_sub]
 
-    # 3. Model & Optimizer
+    # 3. Deterministic seed, Model & Optimizer
+    set_seed(seed_base + test_sub)
     model = NVCDelayFormer(
         num_classes=2,
         eeg_channels=30,
@@ -426,8 +427,9 @@ def train_single_loso_fold(
                 return_recon=True,
                 return_branch_logits=True,
             )
-            # Buxton hemodynamics HbO target matching primary benchmark
-            target_hbo = model.compute_buxton_hemodynamics(tr_f[b])[:, :hbo_c, :]
+            # Raw empirical HbO target matching Eq. (8) and unified Route A benchmark
+            target_hbo = tr_f[b][:, :hbo_c, :]
+            use_margin = (readout_mode != "latent_only")
 
             # Composite multi-task loss conforming strictly to Eq. (8)
             loss, _ = NVCDelayFormer.compute_composite_loss(
@@ -437,10 +439,10 @@ def train_single_loso_fold(
                 targets=tr_l[b],
                 recon_pred=recon_pred,
                 recon_target=target_hbo,
-                shallow_weight=model.direct_readout.weight,
+                shallow_weight=model.direct_readout.weight if use_margin else None,
                 aux_weight=0.2,
-                recon_weight=1.0,
-                margin_weight=0.08,
+                recon_weight=0.1,
+                margin_weight=0.08 if use_margin else 0.0,
                 criterion=criterion,
             )
             loss.backward()
@@ -519,7 +521,7 @@ def train_single_loso_fold(
             "fnirs_channels": 72,
             "feature_dim": 64,
             "num_heads": 4,
-            "params": 63940,
+            "params": 63932,
         }, ckpt_path)
         saved_ckpt_path = str(ckpt_path)
 

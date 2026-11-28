@@ -16,6 +16,7 @@ data/processed_real/
 data/processed_shin2017_mi/
 data/processed_shin2018/
 data/processed_shin2018_nback/
+data/processed_shin2018_nback_eeg28/
 *.zip
 *.tar
 *.tar.gz
@@ -129,3 +130,18 @@ scripts/preprocess_tianjin2024.py
 reports/*tianjin*
 transfers/
 reports/references.bib
+
+# ------------------------------------------------------------------------------
+# 8. Private Peer-Review Correspondence, Submission Packs & Intermediate Caches
+# ------------------------------------------------------------------------------
+releases/MEP-101264_R1_Submission_Pack/
+reports/Response_to_Reviewers_MEP101264.*
+reports/tracked_changes/
+reports/Supplementary_Material_tracked_changes.*
+reports/*_cache.json
+reports/mep_crea_and_latency_results.json
+reports/mep_table1_unified_3seed_results.json
+scripts/run_mep_component_ablations.py
+scripts/run_mep_crea_and_latency.py
+scripts/run_mep_mi_unified.py
+scripts/run_mep_table1_3seed.py

@@ -51,9 +51,9 @@ model:
   use_reconstruction_loss: true
 
 training:
-  batch_size: 16
-  epochs: 80
-  learning_rate: 0.001
-  weight_decay: 0.0001
+  batch_size: 64
+  epochs: 20
+  learning_rate: 0.0015
+  weight_decay: 0.01
   loss_recon_lambda: 0.1          # Weight for physiological reconstruction loss
   evaluation_protocol: "LOSO"     # Leave-One-Subject-Out Cross-Validation

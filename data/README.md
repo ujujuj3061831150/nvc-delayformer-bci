@@ -1,7 +1,7 @@
 # Benchmark Datasets and Data Provenance
 
 This directory contains preprocessed multimodal EEG–fNIRS benchmark datasets accompanying the manuscript:  
-**"Physiology-Guided Temporal Fusion for Cross-Subject EEG–fNIRS Brain–Computer Interfaces"** (*Journal of Neural Engineering*).
+**"Physiology-Guided Temporal Fusion for Cross-Subject EEG–fNIRS Brain–Computer Interfaces"** (*Medical Engineering & Physics*).
 
 ---
 
@@ -37,9 +37,10 @@ Because all 29 files contain identical uncompressed 32-bit floating-point tensor
 
 ## 3. External Validation Datasets
 
-To evaluate cross-paradigm generalizability (reported in Table V of the manuscript), two additional cohorts are analyzed:
-1. **Motor Imagery (Shin 2017 MI)**: Same 29 participants, 60 trials/participant (left-hand vs. right-hand motor imagery), collected under identical hardware settings (DOI: [10.1109/TNSRE.2016.2628057](https://doi.org/10.1109/TNSRE.2016.2628057)).
-2. **Working Memory / $n$-back (Shin et al. 2018)**: 26 participants, 72 block-derived 10.0 s epochs per participant (0-back vs. 2-back working memory load), DOI: [10.1038/sdata.2018.3](https://doi.org/10.1038/sdata.2018.3).
+To evaluate cross-paradigm generalizability under the same unified 20-epoch training and Euclidean alignment protocol (reported in Table VI and Supplementary Table S3 of the manuscript), three additional evaluations are analyzed:
+1. **Working Memory / $n$-back (Shin et al. 2018)**: 26 participants, 72 block-derived 10.0 s epochs per participant (0-back vs. 2-back working memory load), with `HEOG` and `VEOG` excluded prior to CAR (strictly 28 scalp EEG channels + 72 fNIRS channels), DOI: [10.1038/sdata.2018.3](https://doi.org/10.1038/sdata.2018.3).
+2. **Motor Imagery (Shin 2017 MI)**: Same 29 participants, 60 trials/participant (left-hand vs. right-hand motor imagery), collected under identical hardware settings (DOI: [10.1109/TNSRE.2016.2628057](https://doi.org/10.1109/TNSRE.2016.2628057)).
+3. **Movement Execution Cohort (Buccino et al. 2016)**: 15 participants, 200 trials/participant (6.0 s movement execution vs. rest; 21 EEG channels + 68 fNIRS channels on microEEG/NIRScout), DOI: [10.1371/journal.pone.0146610](https://doi.org/10.1371/journal.pone.0146610).
 
 ---
 
