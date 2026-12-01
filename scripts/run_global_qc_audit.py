@@ -75,20 +75,20 @@ def run_gate_1_git():
 
 def run_gate_2_integrity():
     print("=" * 70)
-    print("GATE 2: MEP R1 SUBMISSION PACK FILE INTEGRITY")
+    print("GATE 2: MEP R2 SUBMISSION PACK FILE INTEGRITY")
     print("=" * 70)
-    pack_dir = WORKSPACE / "releases" / "MEP-101264_R1_Submission_Pack"
+    pack_dir = WORKSPACE / "releases" / "MEP-101264_R2_Submission_Pack"
     expected_files = [
-        pack_dir / "1_AUTHOR_RESPONSE_Anonymous_MEP101264.pdf",
-        pack_dir / "2_REVISED_MANUSCRIPT_Clean_MEP101264.pdf",
-        pack_dir / "2b_REVISED_MANUSCRIPT_TrackedChanges_MEP101264.pdf",
-        pack_dir / "3_SUPPLEMENTARY_MATERIAL_Clean_MEP101264.pdf",
-        pack_dir / "3b_SUPPLEMENTARY_MATERIAL_TrackedChanges_MEP101264.pdf",
-        pack_dir / "4_SOURCE_FILES_Clean_NonAnonymous_MEP101264.zip",
-        pack_dir / "5_COVER_LETTER_MEP101264.pdf",
+        pack_dir / "1_AUTHOR_RESPONSE_Anonymous_MEP101264_R2.pdf",
+        pack_dir / "2_REVISED_MANUSCRIPT_Clean_MEP101264_R2.pdf",
+        pack_dir / "2b_REVISED_MANUSCRIPT_TrackedChanges_MEP101264_R2.pdf",
+        pack_dir / "3_SUPPLEMENTARY_MATERIAL_Clean_MEP101264_R2.pdf",
+        pack_dir / "3b_SUPPLEMENTARY_MATERIAL_TrackedChanges_MEP101264_R2.pdf",
+        pack_dir / "4_SOURCE_FILES_Clean_NonAnonymous_MEP101264_R2.zip",
+        pack_dir / "5_COVER_LETTER_MEP101264_R2.pdf",
     ]
     for fp in expected_files:
-        assert fp.exists(), f"Missing R1 deliverable: {fp}"
+        assert fp.exists(), f"Missing R2 deliverable: {fp}"
         sha = compute_sha256(fp)
         print(f"[*] {fp.name:55s} | SHA256: {sha[:16]}...")
     print("[PASS] Gate 2 cleared.\n")
@@ -121,7 +121,7 @@ def run_gate_4_source_zip_sandbox():
     print("=" * 70)
     print("GATE 4: SUBMISSION LATEX SOURCE ZIP SANDBOX COMPILATION")
     print("=" * 70)
-    zip_path = WORKSPACE / "releases" / "MEP-101264_R1_Submission_Pack" / "4_SOURCE_FILES_Clean_NonAnonymous_MEP101264.zip"
+    zip_path = WORKSPACE / "releases" / "MEP-101264_R2_Submission_Pack" / "4_SOURCE_FILES_Clean_NonAnonymous_MEP101264_R2.zip"
     assert zip_path.exists(), f"Source zip missing: {zip_path}"
     with tempfile.TemporaryDirectory() as tmpdir:
         with zipfile.ZipFile(zip_path, 'r') as zf:

@@ -30,34 +30,35 @@
 \vspace{0.4ex}
 
 \noindent
-\textbf{Date:} November 26, 2026 \hfill \textbf{Manuscript Reference:} MEP-101264 (R1 Major Revision)\\[0.3ex]
+\textbf{Date:} December 1, 2026 \hfill \textbf{Manuscript Reference:} MEP-101264.R1 (Second Revision / R2)\\[0.3ex]
 \textbf{To:} Prof.~Stephen Payne, DPhil, Editor-in-Chief, \textit{Medical Engineering \& Physics} (MEP)\\
 \phantom{\textbf{To:}} Institute of Biomedical Engineering, Department of Engineering Science, University of Oxford, UK\\[0.3ex]
-\textbf{Subject:} Submission of Revised Manuscript (MEP-101264): \textbf{``Physiology-Guided Temporal Fusion for Cross-Subject EEG--fNIRS Brain--Computer Interfaces''}
+\textbf{Subject:} Submission of Second Revised Manuscript (MEP-101264.R1): \textbf{``Physiology-Guided Temporal Fusion for Cross-Subject EEG--fNIRS Brain--Computer Interfaces''}
 
 \vspace{0.4ex}
 \noindent Dear Prof.~Payne and Members of the Editorial Board,
 
 \smallskip
-Thank you for considering our manuscript (MEP-101264) and for the constructive feedback from both Referees. We submit herewith our revised manuscript, updated Supplementary Material, anonymous point-by-point Author Response, tracked-changes PDFs, and clean LaTeX source files addressing every comment thoroughly.
+We thank you, Referee~1 (who recommended acceptance with no further comments), and Referee~2 for the careful second-round review of our manuscript (\textbf{MEP-101264.R1}). We submit herewith our second revised manuscript (clean and R1-to-R2 tracked-changes PDFs), updated Supplementary Material (clean and tracked-changes PDFs), an anonymous point-by-point Author Response, and clean non-anonymous LaTeX source files addressing all five remaining clarifications from Referee~2.
 
 \smallskip
-\noindent\textbf{Summary of Major Revisions Completed (Unified Single-Protocol Evaluation):}
+\noindent\textbf{Summary of R2 Revisions Addressing Referee~2's Five Comments:}
 \begin{enumerate}
-  \item \textbf{Single-Codebase, Single-Protocol Unification Across All Experiments:} We unified the entire repository onto the canonical 63,932-parameter \texttt{NVCDelayFormer} model ($\lambda_{\mathrm{recon}}=0.1$) and re-executed every experiment under one consistent 20-epoch training schedule and identical offline Euclidean alignment (EA). On TU Berlin mental arithmetic (29 participants), NVC-DelayFormer achieved \textbf{77.39\% $\pm$ 0.77\%} across three random seeds (Seed~42: \textbf{76.84\% $\pm$ 9.54\%}), significantly outperforming all five multimodal deep baselines, both multimodal linear/kernel baselines, and unimodal CNN/LDA controls (global BH $q \le 0.0362$) while averaging $+1.26$\,pp above unified 2D-EEGNet (76.13\%, $p = 0.4549$).
-  \item \textbf{Component Isolation and Matched Sequential CrEA Simulation:} Dedicated component-level ablations (Table~III) and sequential CrEA simulations now anchor to the exact same Seed-42 76.84\% baseline, confirming 94.9\% accuracy retention (72.93\%) and 29.40\% relative covariance error by trial 8 without future target lookahead.
-  \item \textbf{Pure 28-Channel $n$-back, Unified Motor Imagery, and Balanced Buccino Analysis:} Re-parsed Shin et al.\ (2018) $n$-back excluding \texttt{HEOG}/\texttt{VEOG} prior to CAR (71.74\% across 26 participants), aligned Main Table~VI(b) and Supplementary Table~S1 identically for Motor Imagery (69.02\% $\pm$ 11.10\%), and presented a candid analysis of the independent Buccino et al.\ (2016) cohort (83.20\% vs.\ 83.70\% for RBF-SVM).
-  \item \textbf{Hardware Latency Decomposition, Moderated Claims, and Transparent AI Disclosure:} Single-session profiling across 11 architectures (5.00\,ms GPU / 5.41\,ms CPU forward execution plus 0.62\,ms CPU causal preprocessing) explicitly separates compute time from the 3.0--10.0\,s observation window; mechanistic NVC claims are moderated; and the AI Use Disclosure explicitly names OpenAI Codex and Google Gemini with itemized roles.
+  \item \textbf{Calibrated Statistical Interpretation of Ablations (Tables~II \& III):} Revised the Introduction, Section~V-B, Discussion (Section~VI-A), and Conclusion so that non-significant multiple-comparison-corrected ablation results ($q \ge 0.0660$) are described strictly as Seed-42 numerical trends rather than confirmed isolated gains, and clarified explicitly that non-significance between fixed equal fusion (77.01\%) and learned gating (76.84\%, $p=0.9567$) does not establish statistical equivalence while showing no measurable accuracy advantage for learned gating under this protocol.
+  \item \textbf{Shortened Observation Window Specification ($T_{\mathrm{win}} = 3.0$\,s):} Explicitly documented the late-window optical feature rule $t \ge \min(3.5\,\mathrm{s}, 0.5\,T_{\mathrm{win}})$ (Section~III-E), the monotonic behavior of fixed delay centers ($\tau_h \in [3.5, 6.5]$\,s) when $\delta_{\max} \approx 2.90$\,s, the strict truncation of model inputs at $T_{\mathrm{win}}$ (300 EEG and 31 fNIRS samples for 3.0\,s with zero post-window fNIRS input), and the fact that upstream offline preprocessing (\texttt{sosfiltfilt}, session-mean $I_0$, full-epoch resampling) accessed samples outside $[0, T_{\mathrm{win}}]$, qualifying short-window ITR as an offline upper bound (Sections~V-E and VI-B).
+  \item \textbf{Protocol-Unification Record and Identifiable Reproducibility Release (\texttt{v2.0-mep-r2}):} Explained the origin of earlier cross-script differences (e.g., pre-refactor motor imagery snapshots vs.\ unified 20-epoch 63,932-parameter execution aligning Main Table~VI(b) and Supplementary Table~S1 at 69.02\%), tagged the audited codebase as \texttt{v2.0-mep-r2}, and added an exact script-to-table and archived-JSON mapping in Supplementary Table~S2.
+  \item \textbf{Balanced Sequential-Adaptation and Independent-Cohort Terminology:} Explicitly reported the $-3.91$\,pp accuracy reduction under sequential CrEA (76.84\% $\to$ 72.93\%, 94.9\% retention, $p=0.0330$) across Abstract, Results, Discussion, Conclusion, and Supplementary Section~S.III, and revised all Buccino et al.\ terminology to reflect independent-cohort retraining across a different recording system (architectural applicability rather than direct cross-hardware transfer).
+  \item \textbf{Diagnostic-Only Candidate Delay Scans:} Explicitly confirmed across Sections~III-D, V-C, VI-A, and Supplementary Section~S.I that delay centers ($\tau_h \in \{3.5, 4.5, 5.5, 6.5\}$\,s, $\sigma_h=1.5$\,s) were fixed a priori from HRF literature and that candidate-delay scans were solely post-hoc diagnostic analyses on frozen checkpoints, never used for test-set parameter selection.
 \end{enumerate}
 
 \smallskip
 \noindent\textbf{Mandatory Declarations \& Guidelines Compliance:}
 \begin{itemize}
-  \item \textbf{Originality \& Anonymity:} All files conform to MEP revision requirements, including an anonymous point-by-point Author Response and non-anonymous clean source files.
+  \item \textbf{Originality \& Anonymity:} All files conform to MEP revision requirements, including a strictly anonymous point-by-point Author Response and non-anonymous clean source files.
   \item \textbf{Authorship Approval:} All authors (Fang Duan, Ph.D., \texttt{nkfetsh@gmail.com}; Hongjie Chen, \texttt{chenhj976@gmail.com}, Huaqiao University) have reviewed and approved the revised manuscript.
   \item \textbf{Ethical Approval:} De-identified public datasets with original ethics approvals (TU Berlin SH\_01\_20150330; Buccino et al.\ University of Houston Institutional Review Board) and written consent.
   \item \textbf{Conflict of Interest \& Funding:} The authors declare no competing interests. No specific external grant supported this research.
-  \item \textbf{Reproducibility:} Source code and evaluation scripts are openly available at \href{https://github.com/ujujuj3061831150/nvc-delayformer-bci}{GitHub (ujujuj3061831150/nvc-delayformer-bci)}.
+  \item \textbf{Reproducibility:} Audited code, exact configurations, and archived logs are available under release tag \texttt{v2.0-mep-r2} at \href{https://github.com/ujujuj3061831150/nvc-delayformer-bci}{GitHub (ujujuj3061831150/nvc-delayformer-bci)}.
 \end{itemize}
 
 \smallskip
