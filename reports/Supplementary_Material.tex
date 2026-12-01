@@ -48,7 +48,7 @@ This supplementary document provides extended experimental analyses, physiologic
 \begin{enumerate}
     \item \textbf{Section~\ref{sec:supp_dynamics}:} Comparative neurovascular coupling dynamics and delay sensitivity analysis between cognitive (mental arithmetic) and sensorimotor (motor imagery) paradigms (Supplementary Fig.~\ref{fig:supp_s1}).
     \item \textbf{Section~\ref{sec:supp_breakdown}:} Subject-by-subject (29 folds) factorial prior retraining breakdown on motor imagery (Supplementary Table~\ref{tab:supp_s1}).
-    \item \textbf{Section~\ref{sec:supp_crea}:} Mathematical formulation and streaming convergence dynamics of Causal Recursive Euclidean Alignment (CrEA).
+    \item \textbf{Section~\ref{sec:supp_crea}:} Mathematical formulation and sequential convergence dynamics of Causal Recursive Euclidean Alignment (CrEA).
     \item \textbf{Section~\ref{sec:supp_repro}:} Computational reproducibility parameters and training environment specifications (Supplementary Table~\ref{tab:supp_hyperparams}).
     \item \textbf{Section~\ref{sec:supp_buccino}:} Independent external cohort cross-subject validation on the 15-participant Buccino et al.\ (2016) benchmark (Supplementary Table~\ref{tab:supp_buccino}).
 \end{enumerate}
@@ -57,7 +57,7 @@ This supplementary document provides extended experimental analyses, physiologic
 \label{sec:supp_dynamics}
 
 \subsection{Contrast Between Cognitive and Sensorimotor Paradigms}
-Cross-paradigm evaluation (Section~V-F of the main manuscript) demonstrates that neurovascular delay priors exert paradigm-dependent effects across cognitive and sensorimotor tasks. Cognitive processing (mental arithmetic: 77.39\% 3-seed grand mean, 76.84\% Seed~42; 28-channel scalp-EEG working memory: 71.74\%) involves sustained hemodynamic responses, where structured delay priors regularize cross-subject attention. In contrast, sensorimotor tasks (motor imagery: 69.02\%) rely primarily on transient electrophysiological desynchronization ($\mu/\beta$ ERD). To examine delay sensitivity across paradigms under the unified 20-epoch protocol, we performed two targeted analyses on the 29-participant motor imagery dataset from Shin et al.\ (2017):
+Cross-paradigm evaluation (Section~V-F of the main manuscript) demonstrates that neurovascular delay priors exert paradigm-dependent effects across cognitive and sensorimotor tasks. Cognitive processing (mental arithmetic: 77.39\% 3-seed grand mean, 76.84\% Seed~42; 28-channel scalp-EEG working memory: 71.74\%) involves sustained hemodynamic responses, where structured delay priors are designed to regularize cross-subject attention. In contrast, sensorimotor tasks (motor imagery: 69.02\%) rely primarily on transient electrophysiological desynchronization ($\mu/\beta$ ERD). To examine delay sensitivity across paradigms under the unified 20-epoch protocol, we performed two targeted analyses on the 29-participant motor imagery dataset from Shin et al.\ (2017):
 \begin{enumerate}
     \item \textbf{Post-Hoc Fixed-Weight Candidate Delay Sweep ($\tau \in [0.0, 8.0]$\,s):} Evaluating the sensitivity of frozen trained checkpoints to varying candidate delay parameters strictly for post-hoc diagnostic analysis (without retraining or selecting model parameters from held-out test performance).
     \item \textbf{$2 \times 2$ Factorial Prior Retraining Ablation:} Full model retraining across 29 LOSO folds under four permutations of the Gaussian delay prior $\mathbf{P}$ and the discrete causal mask $\mathbf{M}$ ($P_{\mathrm{on}}, M_{\mathrm{on}}$; $P_{\mathrm{on}}, M_{\mathrm{off}}$; $P_{\mathrm{off}}, M_{\mathrm{on}}$; $P_{\mathrm{off}}, M_{\mathrm{off}}$).
@@ -77,7 +77,7 @@ Accordingly, the retrained $2 \times 2$ factorial decomposition in Supplementary
 
 This contrast matches known vascular differences between prefrontal cognitive tasks and motor imagery:
 \begin{enumerate}
-    \item \textbf{Prefrontal Cognitive Workload (MA):} Sustained 10-second mental arithmetic imposes metabolic demand on the prefrontal cortex, recruiting arteriolar dilation and localized capillary hyperoxygenation \cite{buxton1998dynamics, scholkmann2014review}. This produces frontal $[\mathrm{HbO}]$ elevations (typically in the $0.2\text{--}0.6\,\mu\mathrm{M}$ range in continuous-wave fNIRS recordings \cite{shin2017open}) that evolve over 4--7\,s and persist throughout task engagement. In this regime, incorporating the physiological delay prior guides cross-modal attention to align frontal theta oscillations ($\theta$ ERS, 4--8\,Hz) with the delayed vascular response, preventing acausal fitting on unseen participants.
+    \item \textbf{Prefrontal Cognitive Workload (MA):} Sustained 10-second mental arithmetic imposes metabolic demand on the prefrontal cortex, recruiting arteriolar dilation and localized capillary hyperoxygenation \cite{buxton1998dynamics, scholkmann2014review}. This produces frontal $[\mathrm{HbO}]$ elevations (typically in the $0.2\text{--}0.6\,\mu\mathrm{M}$ range in continuous-wave fNIRS recordings \cite{shin2017open}) that evolve over 4--7\,s and persist throughout task engagement. In this regime, incorporating the physiological delay prior biases cross-modal attention toward pairing frontal theta oscillations ($\theta$ ERS, 4--8\,Hz) with the delayed vascular window while blocking negative-lag token pairings.
     \item \textbf{Sensorimotor Lateralization (MI):} Kinesthetic motor imagery elicits immediate contralateral sensorimotor rhythm desynchronization ($\mu$ and $\beta$ ERD, 8--30\,Hz) over primary motor cortex (C3/C4). However, imaginary finger tapping without physical contraction produces lower and more diffuse hemodynamic changes (typically $0.05\text{--}0.15\,\mu\mathrm{M}$ \cite{shin2017open, pinti2020present}). Because the optical signal-to-noise ratio is lower and classification is dominated by rapid spectral changes, hemodynamic delay constraints exert less regularizing effect, resulting in comparable performance across constrained and unconstrained attention variants.
 \end{enumerate}
 
@@ -156,12 +156,12 @@ To avoid target-session lookahead during alignment, Causal Recursive Euclidean A
 \end{equation}
 \noindent where $\mathbf{R}_{\mathrm{src}} = \frac{1}{N_{\mathrm{tr}}} \sum_{s \in \mathcal{S}_{\mathrm{tr}}} \overline{\mathbf{R}}_s$ is the reference covariance estimated offline exclusively from the $N_{\mathrm{tr}} = 23$ training participants, and $\kappa_0 = 5.0$ represents the pseudo-observation strength of the source prior. Under trace-matched initialization (Supplementary Fig.~\ref{fig:supp_crea_curve}), upon observing the target participant's first trial covariance $\mathbf{C}_1$, we compute the scalar ratio $\gamma = \operatorname{tr}(\mathbf{C}_1)/\operatorname{tr}(\mathbf{R}_{\mathrm{src}})$ and set $\mathbf{R}_0 = \widetilde{\mathbf{R}}_{\mathrm{src}} = \gamma \mathbf{R}_{\mathrm{src}}$ for all steps $k \ge 1$ (no future trials $m > k$ are accessed). The comparison cold-start identity baseline is similarly trace-matched via $\mathbf{R}_0 = \widetilde{\mathbf{R}}_0^{\mathrm{identity}} = \frac{\operatorname{tr}(\mathbf{C}_1)}{C} \mathbf{I}$. Evaluated across all 29 LOSO folds on the exact same Seed-42 fold checkpoints from Tables~I--IV of the main manuscript (matched offline batch EA reference: 76.84\% $\pm$ 9.54\%), trace-matched CrEA achieved 72.93\% $\pm$ 11.91\% accuracy (a $-3.91$\,pp reduction relative to matched offline EA; 94.9\% retention, $p = 0.0330$; trial-1 error 45.20\%, trial-8 error 29.40\%, trial-60 error 3.61\%), unscaled CrEA ($\mathbf{R}_0 = \mathbf{R}_{\mathrm{src}}$) achieved 73.33\% $\pm$ 10.76\% ($-3.51$\,pp vs.\ offline EA; 95.4\% retention, $p = 0.0270$; trial-8 error 34.34\%, trial-60 error 6.73\%), whereas trace-matched identity initialization dropped to 54.60\% $\pm$ 7.26\% (trial-8 error 47.95\%, $p = 3.73\times 10^{-8}$) and unaligned raw EEG dropped to 51.78\% $\pm$ 5.51\% ($p = 3.73\times 10^{-9}$).
 
-The online whitening matrix is obtained via eigendecomposition $\mathbf{R}_k = \mathbf{V}_k \boldsymbol{\Lambda}_k \mathbf{V}_k^\top$:
+The sequential whitening matrix is obtained via eigendecomposition $\mathbf{R}_k = \mathbf{V}_k \boldsymbol{\Lambda}_k \mathbf{V}_k^\top$:
 \begin{equation}
 \mathbf{W}_k = \mathbf{R}_k^{-1/2} = \mathbf{V}_k \operatorname{diag}\left(\lambda_{k,c}^{-1/2}\right) \mathbf{V}_k^\top.
 \label{eq:whitening}
 \end{equation}
-The aligned EEG trial is transformed causally as $\widetilde{\mathbf{X}}_k = \mathbf{W}_k \mathbf{X}_k$.
+The aligned EEG trial is transformed sequentially at trial $k$ as $\widetilde{\mathbf{X}}_k = \mathbf{W}_k \mathbf{X}_k$.
 
 \begin{figure}[!htbp]
 \centering
@@ -199,6 +199,8 @@ Late-Window Optical Feature Onset & $t \ge \min(3.5\,\mathrm{s},\, 0.5\,T_{\math
 Optimizer / Learning Rate & AdamW ($\mathrm{lr} = 1.5\times 10^{-3}$, weight decay $0.01$, unified across all tasks) \\
 Warmup / Scheduler & 2-epoch linear warmup + cosine annealing, gradient clip 1.0 \\
 Batch Size / Training Epochs & Batch size 64 / 20 epochs (unified across all tables and cohorts) \\
+LOSO Train / Val / Test Split & $23/5/1$ (MA, MI); $21/4/1$ ($n$-back); $12/2/1$ (Buccino); val acc (loss tie-break) \\
+Deterministic Random Seeds & Seeds $42, 100, 2024$ (Table~I); \texttt{42 + test\_sub} per fold (Tables~II--VI, S1--S3) \\
 Auxiliary Loss Weights & $\lambda_{\mathrm{deep}}=0.2, \lambda_{\mathrm{shallow}}=0.2, \lambda_{\mathrm{recon}}=0.1, \lambda_{\mathrm{margin}}=0.08$ \\
 Trainable Parameters / MACs & 63,932 parameters / 24.79 Million MACs (batch size 1) \\
 Median Forward Latency & 5.00\,ms GPU (P99: 10.53\,ms); 5.41\,ms CPU (RTX 4060 Laptop GPU) \\
