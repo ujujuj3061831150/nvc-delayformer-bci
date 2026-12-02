@@ -10,7 +10,7 @@
 
 An open-source, unified PyTorch implementation of **NVC-DelayFormer**, a compact multimodal temporal fusion architecture designed for cross-subject brain-computer interfaces (BCIs) combining electroencephalography (EEG) and functional near-infrared spectroscopy (fNIRS).
 
-Accompanying the revised manuscript (MEP-101264 R1):  
+Accompanying the revised manuscript (MEP-101264.R2, release tag `v2.0-mep-r2`):  
 **"Physiology-Guided Temporal Fusion for Cross-Subject EEG–fNIRS Brain–Computer Interfaces"** (*Medical Engineering & Physics*).
 
 ---
@@ -101,10 +101,16 @@ python reproduce_benchmark.py --train-ablation   # 从头重训 Table II 单折 
 python reproduce_benchmark.py --train-all        # 全量 29 折 LOSO 从头训练
 python scripts/run_full_loso_crea_streaming.py   # 29 折顺序 CrEA 协方差适应离线模拟
 
+# 跨任务与独立队列数据准备（干净检出仓库仅内置 MA 主基准 data/processed/，重跑跨任务脚本前先准备以下 4 套预处理输入）
+python src/data/download_real_tuberlin.py && python src/data/parse_shin2017_mi.py        # TU Berlin 2017 MI -> data/processed_shin2017_mi/
+python src/data/download_shin2018.py && python src/data/parse_shin2018_nback.py          # Shin 2018 30-ch n-back -> data/processed_shin2018_nback/
+python scripts/run_mep_nback_28ch_eeg_only.py                                            # Shin 2018 纯 28 导去 EOG n-back -> data/processed_shin2018_nback_eeg28/
+python src/data/download_buccino.py && python src/data/parse_buccino.py                  # Buccino 2016 SMR -> data/processed_buccino/
+
 # 论文全套统一实验重跑脚本 (Route A Canonical Scripts)
 python scripts/run_unified_ma_part1_table1.py               # Table I 全模型 3-Seed 基准
-python scripts/run_unified_ma_part2_ablations_crea_perturb.py # Tables II-IV, 延迟扫描与 CrEA
-python scripts/run_unified_cross_tasks.py                   # 28-ch n-back, MI 与 Buccino
+python scripts/run_unified_ma_part2_ablations_crea_perturb.py # Tables II-IV, CrEA, Fig. 3, Fig. S1 (MA), Fig. S2
+python scripts/run_unified_cross_tasks.py                   # Table VI (28-ch/30-ch n-back, MI), Tables S1 & S3, Fig. S1 (MI)
 python scripts/run_unified_profiling_and_windows.py         # Table V 11 模型耗时剖析与窗长扫描
 ```
 
