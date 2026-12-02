@@ -104,7 +104,8 @@ python scripts/run_full_loso_crea_streaming.py   # 29 折顺序 CrEA 协方差�
 # 跨任务与独立队列数据准备（干净检出仓库仅内置 MA 主基准 data/processed/，重跑跨任务脚本前先准备以下 4 套预处理输入）
 python src/data/download_real_tuberlin.py && python src/data/parse_shin2017_mi.py        # TU Berlin 2017 MI -> data/processed_shin2017_mi/
 python src/data/download_shin2018.py && python src/data/parse_shin2018_nback.py          # Shin 2018 30-ch n-back -> data/processed_shin2018_nback/
-python scripts/run_mep_nback_28ch_eeg_only.py                                            # Shin 2018 纯 28 导去 EOG n-back -> data/processed_shin2018_nback_eeg28/
+# 仅预处理纯 28 导去 EOG n-back 数据（不启动训练）；若直接运行 scripts/run_mep_nback_28ch_eeg_only.py 则会在预处理后继续启动训练评测
+python -c "from pathlib import Path; from scripts.run_mep_nback_28ch_eeg_only import parse_28ch_nback_dataset; parse_28ch_nback_dataset(Path('data/processed_shin2018_nback_eeg28'))"
 python src/data/download_buccino.py && python src/data/parse_buccino.py                  # Buccino 2016 SMR -> data/processed_buccino/
 
 # 论文全套统一实验重跑脚本 (Route A Canonical Scripts)
