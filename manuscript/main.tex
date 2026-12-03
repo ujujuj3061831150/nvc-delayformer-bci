@@ -230,6 +230,8 @@ To evaluate the architecture across paradigms without direct cross-task weight t
 \subsection{Statistical Analysis}
 The participant served as the primary statistical unit ($df=28$ for TU Berlin MA/MI; $df=25$ for $n$-back; $df=14$ for Buccino). We report between-participant standard deviation (mean $\pm$ SD) and 95\% Student-$t$ confidence intervals. To prevent IEEE-754 floating-point tie-breaking artifacts in discrete trial counts, paired two-sided Wilcoxon signed-rank tests operate on exact per-participant correct-trial counts, with Benjamini--Hochberg false discovery rate ($q$) correction \cite{benjamini1995controlling} applied jointly across all 12 baselines in Table~\ref{tab:benchmark} (3-seed basis) and within each ablation/perturbation/task family in Tables~\ref{tab:ablation}--\ref{tab:external_tasks}.
 
+OpenAI Codex and Google Gemini assisted with drafting and refactoring scripts for data processing, plotting, statistical verification, and automated unit testing. The authors ran all model training and benchmark evaluations on local hardware and verified the reported results against the archived experimental logs.
+
 \section{Results}
 \label{sec:results}
 \begin{figure*}[!t]
